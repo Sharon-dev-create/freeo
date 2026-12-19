@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Thin independent client: talks only to Stellar RPC through the Stellar CLI.
+set -euo pipefail
+: "${FREEO_CONTRACT_ID:?Set FREEO_CONTRACT_ID to the deployed contract ID}"
+: "${FREEO_ACCOUNT:?Set FREEO_ACCOUNT to your local Stellar CLI account alias}"
+command -v stellar >/dev/null || { echo "Install the Stellar CLI first." >&2; exit 1; }
+if [[ $# -eq 0 ]]; then
+  cat >&2 <<'USAGE'
+Usage: scripts/freeo FUNCTION [contract arguments]
+Examples:
+  scripts/freeo get_profile --owner G...
+  scripts/freeo timeline --limit 10
+  scripts/freeo get_following --owner G...
+  scripts/freeo latest_id
+Run scripts/freeo FUNCTION --help to inspect argument names on your deployed contract.
+USAGE
+  exit 2
+fi
+exec stellar contract invoke --id "$FREEO_CONTRACT_ID" \
+  --source-account "$FREEO_ACCOUNT" --network testnet -- "$@"
