@@ -1,0 +1,9 @@
+"use client";
+import { useState } from "react";
+import { AppShell } from "@/components/layout/app-shell";
+import { FeedControls } from "./feed-controls";
+import { PostCard } from "./post-card";
+import { Button } from "@/components/ui/button";
+import { Composer } from "@/components/posts/composer";
+const posts=[{name:"Maya Lin",handle:"@maya.stellar",time:"12m",body:"Morning light hits the studio differently when you know nobody can take down your archive.",avatar:"/images/avatar_maya.jpg"},{name:"Kofi Mensah",handle:"@kofi.xlm",time:"28m",body:"Open networks matter because the square belongs to everyone who shows up.",avatar:"/images/avatar_kofi.jpg"},{name:"Sora Takahashi",handle:"@sora.design",time:"1h",body:"Designing for ownership means making the protocol visible without making the human disappear.",avatar:"/images/avatar_sora.jpg",accent:true}];
+export function FeedPage(){const [following,setFollowing]=useState(false);const [list,setList]=useState(false);const [compose,setCompose]=useState(false);return <AppShell><section id="square" className="mb-8 flex flex-col gap-5"><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><p className="font-mono text-xs uppercase tracking-widest text-brand">Development fixtures · chronological</p><h1 className="mt-2 font-display text-4xl font-bold tracking-tight md:text-5xl">The Open Square</h1><p className="mt-2 max-w-2xl text-muted">Social without a center. Browse freely; connect only when you choose to act.</p></div><Button variant="accent" onClick={()=>setCompose(true)}>New post</Button></div><FeedControls following={following} setFollowing={setFollowing} list={list} setList={setList}/></section><div className={`${list?"grid-cols-1 max-w-2xl":"grid-cols-1 md:grid-cols-2 xl:grid-cols-3"} grid gap-5`}>{posts.map(p=><PostCard key={p.handle} post={p}/>)}</div><Composer open={compose} onClose={()=>setCompose(false)}/></AppShell>;}

@@ -1,0 +1,2 @@
+import { SupportPage } from "@/components/layout/support-page";
+export default function Discover(){return <SupportPage title="Discover" eyebrow="User-controlled discovery"><div className="mt-8 rounded-card bg-mint p-6 text-navy"><h2 className="font-display text-2xl font-bold">Build your own view</h2><p className="mt-2">Custom feeds, filters, mute lists and block lists are designed as user-controlled tools, not centralized rankings.</p></div><p className="mt-6 text-muted">Discovery recommendations are not available in this protocol phase.</p></SupportPage>;}

@@ -1,0 +1,2 @@
+"use client";
+export function Dialog({open,onClose,children,title}:{open:boolean;onClose:()=>void;children:React.ReactNode;title:string}){if(!open)return null;return <div className="fixed inset-0 z-50 flex items-end justify-center bg-navy/50 p-4 md:items-center" role="presentation" onClick={onClose}><section role="dialog" aria-modal="true" aria-label={title} className="w-full max-w-lg rounded-card border border-line bg-[var(--color-surface)] p-5" onClick={e=>e.stopPropagation()}>{children}</section></div>;}
