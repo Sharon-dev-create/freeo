@@ -1,0 +1,271 @@
+[
+  {
+    "theme": "light",
+    "width": 360,
+    "file": "tests/screenshots/phase-2/home-light-360.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "file": "tests/screenshots/phase-2/home-light-390.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "file": "tests/screenshots/phase-2/home-light-768.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "file": "tests/screenshots/phase-2/home-light-1024.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "file": "tests/screenshots/phase-2/home-light-1440.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "file": "tests/screenshots/phase-2/home-light-1920.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "dark",
+    "width": 360,
+    "file": "tests/screenshots/phase-2/home-dark-360.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "file": "tests/screenshots/phase-2/home-dark-390.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "file": "tests/screenshots/phase-2/home-dark-768.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "file": "tests/screenshots/phase-2/home-dark-1024.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "file": "tests/screenshots/phase-2/home-dark-1440.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "file": "tests/screenshots/phase-2/home-dark-1920.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      {
+        "family": "Space Grotesk",
+        "loaded": false
+      },
+      {
+        "family": "Instrument Sans",
+        "loaded": true
+      },
+      {
+        "family": "Space Mono",
+        "loaded": true
+      }
+    ],
+    "body": true
+  },
+  {
+    "route": "/preview",
+    "errors": [],
+    "body": 1
+  }
+]
