@@ -1,0 +1,182 @@
+[
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "light",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-360x800-light.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "theme": "dark",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-360x800-dark.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-390x844-light.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-390x844-dark.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-768x1024-light.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-768x1024-dark.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "theme": "light",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-1280x800-light.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "theme": "dark",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-1280x800-dark.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-1440x900-light.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-1440x900-dark.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "theme": "light",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-1920x1080-light.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "theme": "dark",
+    "status": 200,
+    "file": "tests/screenshots/welcome-refinement/welcome-1920x1080-dark.png",
+    "errors": [],
+    "overflow": false,
+    "fonts": [
+      false,
+      true,
+      true
+    ],
+    "headline": true
+  }
+]
