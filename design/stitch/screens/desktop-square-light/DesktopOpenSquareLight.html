@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>freeo — The Open Square (Desktop Light)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Horizontal Top Navigation & Compact Brand Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-desktop-margin h-18 py-3.5 flex items-center justify-between gap-4">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-full bg-electric-blue text-on-electric-blue flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3.5C7.30558 3.5 3.5 7.30558 3.5 12C3.5 14.8 4.85 17.28 6.94 18.83" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M20.5 12C20.5 16.6944 16.6944 20.5 12 20.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="17.5" cy="6.5" r="2.5" fill="#FFDA24"/>
+              <circle cx="12" cy="12" r="2.25" fill="#FFFFFF"/>
+              <path d="M12 12L17.5 6.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-md lowercase tracking-tight text-light-on-surface" data-design-text-token="headline-md">freeo</span>
+        </div>
+
+        <!-- Horizontal Nav Pills -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1 bg-light-surface-container-low border border-light-outline-variant rounded-full p-1">
+          <a href="#square" class="rounded-full bg-midnight-navy text-on-midnight-navy px-4 py-1.5 font-label text-label-md" data-design-text-token="label-md">Square</a>
+          <a href="#following" class="rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Following</a>
+          <a href="#discover" class="rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Discover</a>
+          <a href="#search" class="rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Search</a>
+          <a href="#notifications" class="rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Notifications</a>
+          <a href="#bookmarks" class="rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Bookmarks</a>
+          <a href="#profile" class="rounded-full px-3.5 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Profile</a>
+        </nav>
+
+        <!-- Stellar Status & Dedicated Post Creation Action -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-fresh-mint text-on-fresh-mint px-3 py-1.5 font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Stellar · Connected</span>
+          </div>
+          <button
+            type="button"
+            id="open-composer-btn"
+            data-component-id="button-primary-yellow"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center gap-1.5 rounded-full bg-sunshine-yellow text-on-sunshine-yellow border border-midnight-navy px-5 py-2 font-label text-label-md transition-opacity duration-state-change hover:opacity-90"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">New post</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Editorial Canvas -->
+    <main class="max-w-[1360px] w-full mx-auto px-desktop-margin py-8 flex flex-col gap-6">
+
+      <!-- Canvas Header & View Controls -->
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            The Open Square
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Chronological public stream · Owned by the people who post
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-1">
+            <button type="button" id="btn-grid-view" class="inline-flex items-center gap-1.5 rounded-full bg-midnight-navy text-on-midnight-navy px-3.5 py-1.5 font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-sm">Editorial grid</span>
+            </button>
+            <button type="button" id="btn-list-view" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_agenda</span>
+              <span data-design-text-token="label-sm">List</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modular 4-Column Editorial Content Grid -->
+      <section id="square-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5 items-start">
+
+        <!-- Column 1-2 (Wide 2-col Feature): Photography Post -->
+        <article class="md:col-span-2 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="../../images/avatar_maya.jpg" alt="Maya Lin" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Maya Lin</span>
+                  <span class="material-symbols-outlined text-[16px] text-electric-blue" title="Recorded on Stellar">verified</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">@maya.stellar · 12m</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Post options" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]">more_horiz</span>
+            </button>
+          </div>
+
+          <img src="../../images/photo_studio_ceramics.jpg" alt="Handmade ceramic vessels on a sunlit table" class="w-full h-72 object-cover">
+
+          <div class="p-5 flex flex-col gap-3">
+            <p class="font-body text-body-lg text-light-on-surface text-pretty" data-design-text-token="body-lg">
+              Kiln unloading at 4pm. Sharing studio process directly here without worrying about reach throttling or sudden platform rules.
+            </p>
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <div class="flex items-center gap-5">
+                <button type="button" class="inline-flex items-center gap-1.5 text-light-on-surface-variant hover:text-electric-blue font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[18px]">favorite</span>
+                  <span data-design-text-token="label-sm">64</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1.5 text-light-on-surface-variant hover:text-electric-blue font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                  <span data-design-text-token="label-sm">9</span>
+                </button>
+                <button type="button" aria-label="Share post" class="inline-flex items-center text-light-on-surface-variant hover:text-electric-blue">
+                  <span class="material-symbols-outlined text-[18px]">ios_share</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Bookmark post" class="inline-flex items-center text-light-on-surface-variant hover:text-electric-blue">
+                <span class="material-symbols-outlined text-[18px]">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Column 3: Expressive Text Post + Reply Preview (Neutral Surface) -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="../../images/avatar_kofi.jpg" alt="Kofi Mensah" class="w-9 h-9 rounded-full object-cover">
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kofi Mensah</span>
+                  <span class="material-symbols-outlined text-[15px] text-electric-blue" title="Recorded on Stellar">verified</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">@kofi.xlm · 28m</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Post options" class="w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+            </button>
+          </div>
+
+          <p class="font-headline text-title-lg text-light-on-surface text-pretty" data-design-text-token="title-lg">
+            Best part of 280-byte posts: every thought has to earn its place on the ledger.
+          </p>
+
+          <div class="rounded-md bg-light-surface-container-low p-3 flex items-start gap-2">
+            <img src="../../images/avatar_elena.jpg" alt="Elena Rostova" class="w-6 h-6 rounded-full object-cover mt-0.5 shrink-0">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">@elena.open · 19m</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Tight constraints make the conversation noticeably sharper.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+            <div class="flex items-center gap-4">
+              <button type="button" class="inline-flex items-center gap-1 text-electric-blue font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                <span data-design-text-token="label-sm">118</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                <span data-design-text-token="label-sm">14</span>
+              </button>
+            </div>
+            <button type="button" aria-label="Bookmark post" class="inline-flex items-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]">bookmark</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Column 4: Compact Wallet Onboarding Module (Electric Blue Color Block) -->
+        <article class="rounded-xl bg-electric-blue text-on-electric-blue p-5 flex flex-col justify-between gap-4 border border-midnight-navy">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-sunshine-yellow text-on-sunshine-yellow px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Your identity</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">key</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-balance" data-design-text-token="headline-md">
+              Own your handle on Stellar
+            </h2>
+            <p class="font-body text-body-sm opacity-90 text-pretty" data-design-text-token="body-sm">
+              Your followers, likes, and posts stay portable across any Freeo client.
+            </p>
+          </div>
+          <button type="button" class="w-full rounded-full bg-sunshine-yellow text-on-sunshine-yellow px-4 py-2.5 font-label text-label-md border border-midnight-navy">
+            <span data-design-text-token="label-md">Manage Wallet</span>
+          </button>
+        </article>
+
+        <!-- Row 2, Col 1: Conversation Starter (Fresh Mint Color Block) -->
+        <article class="rounded-xl bg-fresh-mint text-on-fresh-mint p-5 flex flex-col justify-between gap-4 border border-midnight-navy">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-midnight-navy text-on-midnight-navy px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Open prompt</span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">24 replies</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-balance" data-design-text-token="headline-md">
+            What independent corner of the web do you still visit daily?
+          </h2>
+          <button type="button" class="self-start rounded-full bg-midnight-navy text-on-midnight-navy px-4 py-2 font-label text-label-md">
+            <span data-design-text-token="label-md">Join thread</span>
+          </button>
+        </article>
+
+        <!-- Row 2, Col 2: Photography Post -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-4 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="../../images/avatar_sora.jpg" alt="Sora Takahashi" class="w-9 h-9 rounded-full object-cover">
+              <div>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sora Takahashi</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">@sora.design · 1h</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[15px] text-electric-blue" title="Recorded on Stellar">verified</span>
+          </div>
+          <img src="../../images/photo_vinyl_tokyo.jpg" alt="Independent vinyl record shop window" class="w-full h-44 object-cover">
+          <div class="p-4 flex flex-col gap-3">
+            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+              Shimokitazawa rain and warm analog sleeves before heading home.
+            </p>
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <div class="flex items-center gap-4">
+                <button type="button" class="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[18px]">favorite</span>
+                  <span data-design-text-token="label-sm">89</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                  <span data-design-text-token="label-sm">7</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Bookmark post" class="inline-flex items-center text-electric-blue">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2, Col 3: Suggested People Module (Soft Pink Color Block) -->
+        <article class="rounded-xl bg-soft-pink text-on-soft-pink p-5 flex flex-col gap-4 border border-midnight-navy">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md" data-design-text-token="title-md">Voices to follow</h2>
+            <span class="font-label text-label-sm opacity-80" data-design-text-token="label-sm">Open graph</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <img src="../../images/avatar_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-midnight-navy">
+                <div>
+                  <p class="font-title text-label-md" data-design-text-token="label-md">Elena Rostova</p>
+                  <p class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">@elena.open</p>
+                </div>
+              </div>
+              <button type="button" class="rounded-full bg-midnight-navy text-on-midnight-navy px-3 py-1 font-label text-label-sm">
+                <span data-design-text-token="label-sm">Follow</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <img src="../../images/avatar_kofi.jpg" alt="Kofi Mensah" class="w-9 h-9 rounded-full object-cover border border-midnight-navy">
+                <div>
+                  <p class="font-title text-label-md" data-design-text-token="label-md">Kofi Mensah</p>
+                  <p class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">@kofi.xlm</p>
+                </div>
+              </div>
+              <button type="button" class="rounded-full bg-warm-white text-midnight-navy border border-midnight-navy px-3 py-1 font-label text-label-sm">
+                <span data-design-text-token="label-sm">Following</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2, Col 4: Architectural Photography Post (Neutral Surface) -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-4 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="../../images/avatar_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover">
+              <div>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Elena Rostova</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">@elena.open · 2h</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[15px] text-electric-blue" title="Recorded on Stellar">verified</span>
+          </div>
+          <img src="../../images/photo_brutalist_arch.jpg" alt="Sunlit geometric concrete courtyard" class="w-full h-44 object-cover">
+          <div class="p-4 flex flex-col gap-3">
+            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+              Afternoon shadows in the courtyard. Quiet architecture for a quiet afternoon.
+            </p>
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <div class="flex items-center gap-4">
+                <button type="button" class="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[18px]">favorite</span>
+                  <span data-design-text-token="label-sm">51</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-1 text-light-on-surface-variant font-label text-label-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                  <span data-design-text-token="label-sm">4</span>
+                </button>
+              </div>
+              <button type="button" aria-label="Share post" class="inline-flex items-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]">ios_share</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Centered Desktop Post Composer Modal (Hidden by default, opens on New post click) -->
+    <div id="composer-modal" hidden class="fixed inset-0 z-50 bg-midnight-navy/70 flex items-center justify-center p-6">
+      <div class="w-full max-w-lg rounded-2xl bg-light-surface border-2 border-midnight-navy p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Publish to The Open Square</h2>
+          <button type="button" id="close-composer-btn" aria-label="Close modal" class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <textarea rows="4" placeholder="Share a thought (up to 280 bytes)..." class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 font-body text-body-md focus:border-electric-blue focus-visible:ring-2 focus-visible:ring-electric-blue focus:outline-none"></textarea>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">0 / 280 B · Stellar</span>
+          <button type="button" class="rounded-full bg-electric-blue text-on-electric-blue px-5 py-2.5 font-label text-label-md">
+            <span data-design-text-token="label-md">Publish to Square</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('square-grid');
+      var btnGrid = document.getElementById('btn-grid-view');
+      var btnList = document.getElementById('btn-list-view');
+      var openModalBtn = document.getElementById('open-composer-btn');
+      var closeModalBtn = document.getElementById('close-composer-btn');
+      var modal = document.getElementById('composer-modal');
+
+      if (btnGrid && btnList && grid) {
+        btnList.addEventListener('click', function () {
+          grid.className = 'grid grid-cols-1 max-w-2xl mx-auto gap-5';
+          btnList.classList.add('bg-midnight-navy', 'text-on-midnight-navy');
+          btnGrid.classList.remove('bg-midnight-navy', 'text-on-midnight-navy');
+        });
+        btnGrid.addEventListener('click', function () {
+          grid.className = 'grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5 items-start';
+          btnGrid.classList.add('bg-midnight-navy', 'text-on-midnight-navy');
+          btnList.classList.remove('bg-midnight-navy', 'text-on-midnight-navy');
+        });
+      }
+
+      if (openModalBtn && closeModalBtn && modal) {
+        openModalBtn.addEventListener('click', function () { modal.removeAttribute('hidden'); });
+        closeModalBtn.addEventListener('click', function () { modal.setAttribute('hidden', ''); });
+      }
+    })();
+  </script>
+</body>
+</html>

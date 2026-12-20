@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chip — Freeo — The Open Square</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg mb-2">Chip</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Pill-shaped filter tags, Stellar verification badges, and interactive post action pills.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">action</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Use for feed view switches (Grid / List), topic tags, and compact actions.
+    </p>
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- COMPONENT: chip-action -->
+      <button
+        data-component-id="chip-action"
+        data-component-type="chip"
+        data-component-variant="action"
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue"
+      >
+        <span data-design-text-token="label-md">Chronological</span>
+      </button>
+
+      <!-- COMPONENT: chip-action-selected -->
+      <button
+        data-component-id="chip-action-selected"
+        data-component-type="chip"
+        data-component-variant="filter"
+        aria-pressed="true"
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-full bg-sunshine-yellow text-on-sunshine-yellow px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-midnight-navy"
+      >
+        <span data-design-text-token="label-md">All Square</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">input</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Removable topic or handle chips inside the post composer or search bar.
+    </p>
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- COMPONENT: chip-input -->
+      <span
+        data-component-id="chip-input"
+        data-component-type="chip"
+        data-component-variant="input"
+        class="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container text-light-on-primary-container pl-3.5 pr-2 py-1 font-label text-label-md"
+      >
+        <span data-design-text-token="label-md">@stellar-builders</span>
+        <button type="button" aria-label="Remove @stellar-builders" class="inline-flex items-center justify-center w-5 h-5 rounded-full hover:bg-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+        </button>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">with-icon</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Discreet Stellar network indicator and wallet status pills.
+    </p>
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- COMPONENT: chip-with-icon -->
+      <button
+        data-component-id="chip-with-icon"
+        data-component-type="chip"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center gap-1.5 rounded-full bg-fresh-mint text-on-fresh-mint px-3 py-1 font-label text-label-sm transition-opacity duration-state-change ease-state-change hover:opacity-90"
+      >
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-sm">On Stellar</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

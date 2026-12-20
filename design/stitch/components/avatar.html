@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar — Freeo — The Open Square</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg mb-2">Avatar</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Circular identity portraits and color-blocked monogram avatars for wallet-owned profiles.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">image &amp; initials</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Standard post author avatars and color-blocked initials fallback.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: avatar-image -->
+      <div
+        data-component-id="avatar-image"
+        data-component-type="avatar"
+        data-component-variant="image"
+        role="img"
+        aria-label="User avatar"
+        class="w-10 h-10 rounded-full overflow-hidden bg-light-surface-container border border-light-outline-variant shrink-0"
+      >
+        <div class="w-full h-full bg-electric-blue text-on-electric-blue flex items-center justify-center font-label text-label-md">AL</div>
+      </div>
+
+      <!-- COMPONENT: avatar-initials -->
+      <div
+        data-component-id="avatar-initials"
+        data-component-type="avatar"
+        data-component-variant="initials"
+        role="img"
+        aria-label="Elena Rostova initials"
+        class="w-10 h-10 rounded-full bg-soft-pink text-on-soft-pink flex items-center justify-center font-label text-label-md shrink-0"
+      >
+        <span data-design-text-token="label-md">ER</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">editable</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Interactive avatar selector used during wallet registration and profile setup.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: avatar-editable -->
+      <button
+        type="button"
+        data-component-id="avatar-editable"
+        data-component-type="avatar"
+        data-component-variant="editable"
+        aria-label="Edit avatar"
+        class="relative w-16 h-16 rounded-full bg-fresh-mint text-on-fresh-mint flex items-center justify-center font-headline text-headline-md border-2 border-midnight-navy hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue"
+      >
+        <span data-design-text-token="headline-md">FR</span>
+        <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-sunshine-yellow text-on-sunshine-yellow flex items-center justify-center border border-midnight-navy">
+          <span class="material-symbols-outlined text-[14px]">edit</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

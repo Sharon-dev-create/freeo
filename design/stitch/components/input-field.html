@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Freeo — The Open Square</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg mb-2">Input Field</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Clean, high-contrast inputs for unique handle registration, profile bios, and Open Square search.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">text</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Used in wallet registration for handle selection and bio creation.
+    </p>
+    <div class="flex flex-wrap items-start gap-6 max-w-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Choose your handle</span>
+        <input
+          type="text"
+          placeholder="@yourname"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none"
+        >
+        <span id="input-field-text-1-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lowercase letters, numbers, and underscores. Stored on Stellar.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">with-icon</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Used for pill-shaped Open Square search and handle lookup.
+    </p>
+    <div class="flex flex-wrap items-start gap-6 max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Search The Open Square</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-4 pointer-events-none">search</span>
+          <input
+            type="search"
+            placeholder="Search people, thoughts, or #topics"
+            class="w-full rounded-full bg-light-surface-container-low border border-light-outline-variant pl-11 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none"
+          >
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chronological results across public posts</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

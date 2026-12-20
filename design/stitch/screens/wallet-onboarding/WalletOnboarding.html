@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>freeo — Connect Wallet &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-6">
+
+    <!-- Top Navigation & 4-Step Progress Indicator -->
+    <div>
+      <header class="flex items-center justify-between gap-3 pb-4">
+        <button type="button" aria-label="Go back" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-electric-blue text-on-electric-blue flex items-center justify-center" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3.5C7.30558 3.5 3.5 7.30558 3.5 12C3.5 14.8 4.85 17.28 6.94 18.83" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M20.5 12C20.5 16.6944 16.6944 20.5 12 20.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="17.5" cy="6.5" r="2.5" fill="#FFDA24"/>
+              <circle cx="12" cy="12" r="2.25" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg lowercase text-light-on-surface" data-design-text-token="title-lg">freeo</span>
+        </div>
+
+        <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+          <span data-design-text-token="label-md">Skip</span>
+        </button>
+      </header>
+
+      <!-- Step Progress Bars -->
+      <div class="grid grid-cols-4 gap-2 mb-6" role="tablist" aria-label="Onboarding steps">
+        <button type="button" data-step="1" class="step-tab flex flex-col gap-1.5 text-left">
+          <span class="h-1.5 w-full rounded-full bg-electric-blue"></span>
+          <span class="font-label text-label-sm text-electric-blue" data-design-text-token="label-sm">1. Wallet</span>
+        </button>
+        <button type="button" data-step="2" class="step-tab flex flex-col gap-1.5 text-left">
+          <span class="h-1.5 w-full rounded-full bg-electric-blue"></span>
+          <span class="font-label text-label-sm text-electric-blue" data-design-text-token="label-sm">2. Handle</span>
+        </button>
+        <button type="button" data-step="3" class="step-tab flex flex-col gap-1.5 text-left">
+          <span class="h-1.5 w-full rounded-full bg-light-outline-variant"></span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">3. Bio</span>
+        </button>
+        <button type="button" data-step="4" class="step-tab flex flex-col gap-1.5 text-left">
+          <span class="h-1.5 w-full rounded-full bg-light-outline-variant"></span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4. Approve</span>
+        </button>
+      </div>
+
+      <!-- Active Step Content: Step 2 (Handle & Profile Setup) + Wallet Connected Pill -->
+      <main class="flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <div class="inline-flex items-center gap-2 self-start rounded-full bg-fresh-mint text-on-fresh-mint px-3 py-1 font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Freighter connected · GDUK…4X9Q</span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Claim your identity on Freeo
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Pick a unique handle and short bio. Your identity is stored on Stellar and belongs only to your wallet.
+          </p>
+        </div>
+
+        <!-- Editable Avatar & Handle Input -->
+        <div class="flex items-center gap-4 py-1">
+          <button
+            type="button"
+            data-component-id="avatar-editable"
+            data-component-type="avatar"
+            data-component-variant="editable"
+            aria-label="Edit avatar"
+            class="relative w-16 h-16 rounded-full bg-soft-pink text-on-soft-pink flex items-center justify-center font-headline text-headline-md border-2 border-midnight-navy shrink-0"
+          >
+            <span data-design-text-token="headline-md">ML</span>
+            <span aria-hidden="true" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-sunshine-yellow text-on-sunshine-yellow flex items-center justify-center border border-midnight-navy">
+              <span class="material-symbols-outlined text-[14px]">edit</span>
+            </span>
+          </button>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Profile portrait</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Color monogram or future photo upload</span>
+          </div>
+        </div>
+
+        <!-- Handle Input Field -->
+        <label class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Unique handle</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-fresh-mint text-on-fresh-mint px-2.5 py-0.5 font-label text-label-sm">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+              <span data-design-text-token="label-sm">Available</span>
+            </span>
+          </div>
+          <input
+            type="text"
+            value="@maya.stellar"
+            class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none"
+          >
+        </label>
+
+        <!-- Bio Input Field -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Short bio</span>
+          <textarea
+            rows="3"
+            class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 font-body text-body-md text-light-on-surface focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none resize-none"
+          >Ceramicist &amp; studio journaler. Sharing process notes in The Open Square.</textarea>
+        </label>
+
+        <!-- Wallet Options Strip (Step 1 reference) -->
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Supported Stellar wallets</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Mainnet</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full bg-midnight-navy text-on-midnight-navy px-3 py-1 font-label text-label-sm">Freighter</span>
+            <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface">Lobstr</span>
+            <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface">xBull</span>
+            <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface">Albedo</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Transaction Approval Action -->
+    <footer class="flex flex-col gap-3 pt-6">
+      <button
+        type="button"
+        class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-electric-blue text-on-electric-blue px-6 py-3.5 font-label text-label-lg transition-opacity duration-state-change hover:opacity-90"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="label-lg">Approve in Wallet</span>
+      </button>
+      <p class="text-center font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+        Read-only public key &amp; signed registration. Freeo never asks for private keys or seed phrases.
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>

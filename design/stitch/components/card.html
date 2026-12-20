@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Freeo — The Open Square</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg mb-2">Card</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Modular editorial containers for Open Square posts, photography stories, and color-blocked discovery modules.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">elevated</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Neutral-surface post card for everyday reading in The Open Square, separated by crisp tonal borders rather than heavy shadows.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4"
+      >
+        <header class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-soft-pink text-on-soft-pink flex items-center justify-center font-label text-label-md">MK</div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Maya Lin</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">@maya.stellar · 14m</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-electric-blue" title="Recorded on Stellar">verified</span>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+            Morning light hits the studio differently when you know nobody can take down your archive.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">action</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Featured color-blocked module (Electric Blue, Soft Pink, Fresh Mint, or Sunshine Yellow) for onboarding prompts and suggested voices.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="rounded-xl bg-fresh-mint text-on-fresh-mint p-6 flex flex-col justify-between gap-5"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Own your handle</h3>
+          <p class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">Stellar identity · No central gatekeeper</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+            Connect a Stellar wallet to claim your @handle and publish directly to The Open Square.
+          </p>
+        </div>
+        <footer>
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-midnight-navy text-on-midnight-navy px-5 py-2.5 font-label text-label-md">
+            <span data-design-text-token="label-md">Connect Wallet</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-2">interactive</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-6">
+      Clickable conversation starter or thread preview card that opens the full discussion.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#thread"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-5 flex flex-col gap-3 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue"
+      >
+        <header>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Open thread: Local-first publishing</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">18 replies · Active now</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap to read how independent writers are archiving essays on Stellar.</p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="rounded-xl bg-soft-pink text-on-soft-pink p-5 flex flex-col gap-3 cursor-pointer transition-opacity duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-midnight-navy"
+      >
+        <header>
+          <h3 class="font-title text-title-lg" data-design-text-token="title-lg">Starter prompt</h3>
+          <p class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">280 bytes · Public Square</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md" data-design-text-token="body-md">What is one thing you built that nobody could take offline?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
