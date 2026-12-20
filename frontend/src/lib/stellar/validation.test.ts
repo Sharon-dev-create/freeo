@@ -1,0 +1,7 @@
+import { describe, expect, it } from "vitest";
+import { utf8Bytes, validateBio, validateHandle } from "./validation";
+describe("registration validation",()=>{
+  it("counts UTF-8 bytes rather than JavaScript characters",()=>expect(utf8Bytes("é")).toBe(2));
+  it("matches the Soroban handle rules",()=>{expect(validateHandle("alice")).toBeNull();expect(validateHandle("Alice")).not.toBeNull();expect(validateHandle("ab")).not.toBeNull();expect(validateHandle("a".repeat(25))).not.toBeNull();});
+  it("allows an optional empty bio and rejects overlong UTF-8 data",()=>{expect(validateBio("")).toBeNull();expect(validateBio("é".repeat(81))).not.toBeNull();});
+});
