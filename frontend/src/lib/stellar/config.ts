@@ -1,0 +1,1 @@
+export const stellarConfig = { network:"testnet", rpcUrl:process.env.NEXT_PUBLIC_STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org", contractId:process.env.NEXT_PUBLIC_FREEO_CONTRACT_ID ?? "CC7ZWGMEIVAZMSHPIKA6SV7PMSDBTCDVDYE7NXBHEOJYEPJ6CXDW7X3P" } as const;

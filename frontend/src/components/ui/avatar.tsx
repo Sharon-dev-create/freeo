@@ -1,0 +1,2 @@
+import Image from "next/image";
+export function Avatar({src, alt, fallback}:{src?:string;alt:string;fallback?:string}) { return src ? <Image src={src} alt={alt} width={40} height={40} className="h-10 w-10 rounded-full object-cover" /> : <span aria-label={alt} className="flex h-10 w-10 items-center justify-center rounded-full bg-pink font-semibold text-navy">{fallback ?? alt.slice(0,2).toUpperCase()}</span>; }

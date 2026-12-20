@@ -1,0 +1,1 @@
+export function Logo() { return <div className="flex items-center gap-2"><span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-sm font-bold text-white">f</span><span className="font-display text-xl font-bold tracking-tight">freeo</span></div>; }

@@ -1,0 +1,3 @@
+import type { Config } from "tailwindcss";
+const config: Config = { content: ["./src/**/*.{ts,tsx}"], theme: { extend: { colors: { brand: "var(--color-brand)", ink: "var(--color-ink)", surface: "var(--color-surface)", "surface-low": "var(--color-surface-low)", line: "var(--color-line)", yellow: "#FFDA24", navy: "#13112B", pink: "#F5B6D8", mint: "#AFEBD1" }, fontFamily: { display: ["var(--font-space-grotesk)"], sans: ["var(--font-instrument-sans)"], mono: ["var(--font-space-mono)"] }, transitionDuration: { state: "120ms", surface: "220ms" }, borderRadius: { card: "20px" } } }, plugins: [] };
+export default config;

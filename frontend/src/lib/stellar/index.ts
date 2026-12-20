@@ -1,0 +1,1 @@
+export { stellarConfig } from "./config";
