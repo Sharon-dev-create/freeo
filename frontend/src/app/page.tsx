@@ -1,2 +1,2 @@
-import { FeedPage } from "@/components/feed/feed-page";
-export default function Home(){return <FeedPage/>;}
+import { redirect } from "next/navigation";
+export default function Home(){redirect("/welcome");}
