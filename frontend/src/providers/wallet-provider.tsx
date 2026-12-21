@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { profileForAddress, stellarConfig } from "@/lib/stellar";
 import type { ContractProfile } from "@/lib/stellar";
 
@@ -15,16 +15,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [profile, setProfile] = useState<ContractProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
+  const accountRequest = useRef(0);
 
   const applyAccount = useCallback(async (nextAddress: string, nextNetwork: string, networkPassphrase?: string) => {
+    const request = ++accountRequest.current;
     setAddress(nextAddress); setNetwork(nextNetwork); setProfile(null);
     if (networkPassphrase !== stellarConfig.networkPassphrase && nextNetwork !== stellarConfig.network) {
       setStatus("wrong-network"); setError("Varial is not connected to Stellar Testnet."); return;
     }
     setError(null); setProfileLoading(true);
-    try { setProfile(await profileForAddress(nextAddress)); setStatus("connected"); }
+    try { const nextProfile = await profileForAddress(nextAddress); if (request !== accountRequest.current) return; setProfile(nextProfile); setStatus("connected"); }
     catch { setProfile(null); setStatus("connected"); }
-    finally { setProfileLoading(false); }
+    finally { if (request === accountRequest.current) setProfileLoading(false); }
   }, []);
 
   useEffect(() => {
@@ -66,6 +68,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, [applyAccount]);
 
   const disconnect = useCallback(async () => {
+    accountRequest.current += 1;
     try { const api = await import("@stellar/varial-sdk"); await api.disconnect(); } catch { /* local state still must clear */ }
     setAddress(null); setNetwork(null); setProfile(null); setProfileLoading(false); setStatus("idle"); setError(null);
   }, []);
