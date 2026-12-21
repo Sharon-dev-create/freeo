@@ -7,4 +7,5 @@ export { clearProfileCache, profileForAddress } from "./profile-cache";
 export { utf8Bytes, validateBio, validateHandle, validatePost } from "./validation";
 export { formatPublicationTime } from "./time";
 export { clearReactionCache, invalidateReaction, reactionFor } from "./reaction-cache";
+export { isRetracted, markRetracted, subscribeRetractions } from "./retraction-cache";
 export type { ContractPage, ContractPost, ContractProfile } from "./types";
