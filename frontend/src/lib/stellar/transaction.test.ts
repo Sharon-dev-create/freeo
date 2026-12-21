@@ -3,13 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const { getNetworkDetails, signTransaction, server } = vi.hoisted(() => ({ getNetworkDetails: vi.fn(), signTransaction: vi.fn(), server: { getAccount: vi.fn(), simulateTransaction: vi.fn(), prepareTransaction: vi.fn(), sendTransaction: vi.fn(), pollTransaction: vi.fn() } }));
 vi.mock("@stellar/freighter-api", () => ({ getNetworkDetails, signTransaction }));
 
-class FakeServer {
-  getAccount = vi.fn().mockResolvedValue({ account: "source" });
-  simulateTransaction = vi.fn().mockResolvedValue({ result: { retval: "ok" } });
-  prepareTransaction = vi.fn(async (tx: unknown) => tx);
-  sendTransaction = vi.fn().mockResolvedValue({ status: "PENDING", hash: "hash-1" });
-  pollTransaction = vi.fn().mockResolvedValue({ status: "SUCCESS" });
-}
 vi.mock("@stellar/stellar-sdk", () => ({
   Contract: class { call(method: string, ...args: unknown[]) { return { method, args }; } },
   Networks: { TESTNET: "testnet" },

@@ -6,7 +6,7 @@ vi.mock("@stellar/stellar-sdk", () => ({
   Address: { fromString: (value: string) => ({ toScVal: () => ({ address: value }) }) },
   Contract: class { call(method: string, ...args: unknown[]) { return { method, args }; } },
   Networks: { TESTNET: "testnet" },
-  TransactionBuilder: class { addOperation(operation: unknown) { (this as any).operation = operation; return this; } setTimeout() { return this; } build() { return { operation: (this as any).operation }; } },
+  TransactionBuilder: class { operation: unknown; addOperation(operation: unknown) { this.operation = operation; return this; } setTimeout() { return this; } build() { return { operation: this.operation }; } },
   nativeToScVal: (value: unknown) => ({ value }),
   rpc: { Server: class { constructor() { return server; } }, Api: { isSimulationError: () => false } },
   scValToNative: (value: unknown) => value,

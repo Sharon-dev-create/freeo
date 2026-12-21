@@ -34,6 +34,25 @@ The browser run used disconnected-wallet state. No wallet prompt or live transac
 - `npm test` — passed; 4 tests passed
 - `npm run build` — passed
 
+## Automated regression suite expansion
+
+Vitest now reports 5 test files and 15 passing tests:
+
+- `src/lib/stellar/transaction.test.ts` — confirmation, rejection, simulation failure, execution failure, uncertain confirmation, duplicate prevention and mutation execution coverage.
+- `src/lib/stellar/reaction-cache.test.ts` — concurrent deduplication, invalidation and wallet isolation.
+- `src/lib/stellar/read-client.test.ts` — following pagination/filtering, retracted-post filtering and reaction boolean decoding.
+- `src/lib/stellar/validation.test.ts` — UTF-8 bio limits, empty bios, handles and post validation.
+- `src/components/social/retract-control.test.ts` — retraction control behavior with mocked transaction execution.
+
+Actual results:
+
+- `npm test` — 5 files passed, 15 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run build` — passed.
+
+External RPC and wallet APIs were mocked. No live transaction was submitted.
+
 ## Notes
 
 The first browser attempt used a stale development bundle and reported missing generated webpack chunks. The dev server was restarted from a clean `.next` cache on port 3001; the clean matrix above is the authoritative result.
