@@ -5,4 +5,5 @@ export type { MutationRequest, TransactionPhase, TransactionState } from "./tran
 export { getConversation, getPost, getProfile, getProfileByHandle, getTimeline, resolveHandle } from "./read-client";
 export { clearProfileCache, profileForAddress } from "./profile-cache";
 export { utf8Bytes, validateBio, validateHandle, validatePost } from "./validation";
+export { formatPublicationTime } from "./time";
 export type { ContractPage, ContractPost, ContractProfile } from "./types";
