@@ -176,4 +176,13 @@ The production findings are real installed-version findings, but applicability d
 
 The contract review remains complete as an internal review only; no independent professional audit is claimed. No contract logic, deployment, or live transaction was changed.
 
+## Wallet regression stabilization — 2026-12-21
+
+- Mutation controls now use the restored provider profile state for follow/unfollow and bio updates rather than treating an address alone as an authorized registered session.
+- Wallet restoration now rejects stale profile responses after account changes through a request generation guard.
+- The shared readiness predicate requires a non-null address, `connected` status, completed profile loading, and a registered profile. Wrong-network, initializing, idle, and cleared sessions are not mutation-ready.
+- Added deterministic regression coverage for initialization, wrong network, missing profile, profile loading, connected registered state, and intentional disconnection.
+
+Validation: `pnpm typecheck` passed; `pnpm lint` passed; `pnpm test` passed with 7 files and 24 tests; `pnpm build` passed with exit code 0 and 15 generated routes. No contract changes or live transactions were made.
+
 The Phase 6C performance measurements and bounded-cache changes are documented in [docs/PERFORMANCE_REVIEW.md](PERFORMANCE_REVIEW.md).

@@ -2,8 +2,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { profileForAddress, stellarConfig } from "@/lib/stellar";
 import type { ContractProfile } from "@/lib/stellar";
+export { walletMutationReady } from "./wallet-state";
 
-type WalletStatus = "initializing" | "idle" | "connecting" | "connected" | "wrong-network" | "error";
+import type { WalletStatus } from "./wallet-state";
 type WalletState = { available: boolean; address: string | null; network: string | null; status: WalletStatus; error: string | null; profile: ContractProfile | null; profileLoading: boolean; connect: () => Promise<void>; disconnect: () => void };
 const WalletContext = createContext<WalletState | undefined>(undefined);
 
