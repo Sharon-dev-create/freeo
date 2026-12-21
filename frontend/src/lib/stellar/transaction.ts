@@ -6,14 +6,14 @@ export type TransactionPhase="preparing"|"simulating"|"awaiting-wallet"|"submitt
 export type TransactionState={phase:TransactionPhase;hash?:string;message?:string;explorerUrl?:string};
 export type ContractArg={value:unknown;type:"address"|"string"|"u64"|"u32"|"bool"|"void"};
 export type MutationRequest={method:string;args?:ContractArg[]};
+let transactionInFlight=false;
 export type TransactionResult=TransactionState;
 export class TransactionService{
   private readonly server=new rpc.Server(stellarConfig.rpcUrl);
   private readonly passphrase=stellarConfig.networkPassphrase||Networks.TESTNET;
-  private busy=false;
   async execute(request:MutationRequest,address:string,onState:(state:TransactionState)=>void):Promise<TransactionState>{
-    if(this.busy)throw new Error("A wallet transaction is already pending.");
-    this.busy=true;
+    if(transactionInFlight)throw new Error("A wallet transaction is already pending.");
+    transactionInFlight=true;
     try{
       onState({phase:"preparing"});
       if(!address)throw new Error("Connect a wallet before continuing.");
@@ -29,10 +29,14 @@ export class TransactionService{
       const simulation=await this.server.simulateTransaction(transaction);
       if(rpc.Api.isSimulationError(simulation))throw new Error(simulation.error);
       const prepared=await this.server.prepareTransaction(transaction);
+      const preparedHash=prepared.hash().toString("hex");
       onState({phase:"awaiting-wallet"});
       const signed=await freighter.signTransaction(prepared.toXDR(),{networkPassphrase:this.passphrase,address});
       if(signed.error)throw new Error(signed.error.message);
       const signedTransaction=TransactionBuilder.fromXDR(signed.signedTxXdr,this.passphrase) as Transaction;
+      const signedSource=(signedTransaction as Transaction & {source?:string}).source;
+      if(signedSource && signedSource!==address)throw new Error("The signed transaction account does not match the connected wallet.");
+      if(signedTransaction.hash().toString("hex")!==preparedHash)throw new Error("The wallet returned a modified transaction.");
       onState({phase:"submitting"});
       const submitted=await this.server.sendTransaction(signedTransaction);
       if(submitted.status==="ERROR")throw new Error(typeof submitted.errorResult==="string"?submitted.errorResult:"Stellar rejected the transaction.");
@@ -43,7 +47,7 @@ export class TransactionService{
       if(confirmed.status==="NOT_FOUND"){const state={phase:"confirmation-unavailable" as const,hash,message:"The transaction was submitted, but confirmation is temporarily unavailable.",explorerUrl:explorerUrl(hash)};onState(state);return state;}
       throw new Error("The transaction failed during ledger execution.");
     }catch(error){const message=error instanceof Error?error.message:"Wallet transaction failed.";const rejected=/reject|declin|denied|cancel/i.test(message);const state={phase:rejected?"rejected":"failed" as TransactionPhase,message:rejected?"Wallet authorization was declined.":friendlyStellarError(error)};onState(state);return state;}
-    finally{this.busy=false;}
+    finally{transactionInFlight=false;}
   }
 }
 function toScVal(arg:ContractArg):xdr.ScVal{if(arg.type==="void")return xdr.ScVal.scvVoid();return nativeToScVal(arg.value,{type:arg.type});}

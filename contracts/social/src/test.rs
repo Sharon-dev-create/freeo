@@ -129,3 +129,54 @@ fn mutations_require_owner_authorization() {
     assert!(!c.is_following(&alice, &bob));
     assert!(!c.is_liked(&alice, &post.id));
 }
+
+#[test]
+fn state_changing_boundaries_are_enforced() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let id = env.register(Social, ());
+    let c = SocialClient::new(&env, &id);
+    let alice = Address::generate(&env);
+    let bob = Address::generate(&env);
+
+    c.register(&alice, &s(&env, "alice"), &s(&env, ""));
+    c.register(&bob, &s(&env, "bob"), &s(&env, ""));
+
+    // Handle validation is byte-based and rejects non-ASCII characters.
+    assert_eq!(
+        c.try_register(&Address::generate(&env), &s(&env, "ééé"), &s(&env, "")),
+        Err(Ok(Error::InvalidHandle))
+    );
+    assert_eq!(
+        c.try_update_bio(&alice, &String::from_bytes(&env, &[b'x'; 161])),
+        Err(Ok(Error::InvalidBio))
+    );
+
+    let post = c.publish(&alice, &s(&env, "public"), &None);
+    assert_eq!(c.try_set_like(&bob, &post.id, &true), Ok(Ok(())));
+    c.retract(&alice, &post.id);
+    assert_eq!(
+        c.try_set_like(&bob, &post.id, &true),
+        Err(Ok(Error::Retracted))
+    );
+    assert_eq!(c.try_retract(&bob, &post.id), Err(Ok(Error::NotAuthor)));
+}
+
+#[test]
+fn pagination_and_relationship_limits_are_bounded() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let id = env.register(Social, ());
+    let c = SocialClient::new(&env, &id);
+    let alice = Address::generate(&env);
+    c.register(&alice, &s(&env, "alice"), &s(&env, ""));
+
+    assert_eq!(c.try_timeline(&None, &11), Err(Ok(Error::InvalidPage)));
+    assert_eq!(c.try_timeline(&None, &0), Err(Ok(Error::InvalidPage)));
+    // Following requires a registered target and rejects self-relationships.
+    assert_eq!(c.try_follow(&alice, &alice), Err(Ok(Error::SelfFollow)));
+    assert_eq!(
+        c.try_follow(&alice, &Address::generate(&env)),
+        Err(Ok(Error::NotRegistered))
+    );
+}

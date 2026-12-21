@@ -27,6 +27,17 @@ Screenshots and raw results:
 - `npm test` — passed, 6 files / 19 tests
 - `npm run build` — passed before browser verification
 
+## Bookmark integration
+
+Bookmark controls are now present on individual post details and every rendered conversation reply, using the same wallet/visitor-scoped local preference store as feed cards and the Bookmarks route. IDs remain strings to preserve bigint precision; retracted posts remain openable and display their placeholder while unavailable posts are skipped by the Bookmarks route.
+
+Latest validation:
+
+- `npm test` — passed, 6 files / 20 tests
+- `npm run typecheck` — passed
+- `npm run lint` — passed
+- `npm run build` — passed with actual exit code `0`
+
 No wallet prompts or blockchain transactions were used. Preferences remain local to the browser and are not synchronized across devices.
 
 ## Known limitations
