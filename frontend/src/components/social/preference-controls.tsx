@@ -1,0 +1,6 @@
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useWallet } from "@/providers/wallet-provider";
+import { loadPreferences,savePreferences } from "@/lib/preferences";
+export function PreferenceControls({address,onChanged}:{address:string;onChanged?:()=>void}){const wallet=useWallet();const account=wallet.address;const [message,setMessage]=useState("");const prefs=loadPreferences(account);const muted=prefs.muted.includes(address);const blocked=prefs.blocked.includes(address);function change(kind:"muted"|"blocked"){const isActive=kind==="muted"?muted:blocked;const label=kind==="muted"?"mute":"block";if(!isActive&&!window.confirm(`This ${label} preference applies only in Freeo on this browser. Continue?`))return;const next=prefs[kind].filter(item=>item!==address);if(!isActive)next.push(address);savePreferences({...prefs,[kind]:next},account);setMessage(isActive?`${label} removed.`:`Account ${label}d locally.`);onChanged?.()}return <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={()=>change("muted")}>{muted?"Unmute":"Mute"}</Button><Button variant="secondary" onClick={()=>change("blocked")}>{blocked?"Unblock":"Block"}</Button>{message&&<span role="status" className="sr-only">{message}</span>}</div>}
