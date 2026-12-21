@@ -25,7 +25,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     }
     setError(null); setProfileLoading(true);
     try { const nextProfile = await profileForAddress(nextAddress); if (request !== accountRequest.current) return; setProfile(nextProfile); setStatus("connected"); }
-    catch { setProfile(null); setStatus("connected"); }
+    catch { if (request === accountRequest.current) { setProfile(null); setStatus("connected"); } }
     finally { if (request === accountRequest.current) setProfileLoading(false); }
   }, []);
 
