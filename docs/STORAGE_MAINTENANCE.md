@@ -122,6 +122,10 @@ Operators should read current network settings before choosing a target TTL. Do 
 
 `stellar --version` reported Stellar CLI 30.1.0 / stellar-xdr 30.0.0. The live acceptance inspection reported maximum TTL `3,110,400`, minimum persistent TTL `120,960`, instance live-until ledger `6,438,770`, and WASM live-until ledger `6,438,768` (approximately 3.5 days remaining at inspection time). No extension or restoration transaction was submitted. `bash -n scripts/storage-maintenance` and `scripts/storage-maintenance.test.sh` passed; the tests cover configuration-free help, dry-run safety, explicit confirmation, batch limits and max-TTL-minus-one enforcement.
 
+### Verified live maintenance closure
+
+Operator evidence records direct Stellar CLI maintenance for contract `CC7ZWGMEIVAZMSHPIKA6SV7PMSDBTCDVDYE7NXBHEOJYEPJ6CXDW7X3P`, WASM hash `26a6e99535de2c650a09941450b85e8b02075abb87060f2359a85e74d7258eb3`, transaction `b913ce0f2efb239349d479336af5da6e8640d6c8ed07502da1c40165a5e439ad`. Instance live-until `9488961`, WASM `9488964`, persistent storage `9489360`; 15 candidate keys, 14 extended, Alice's Following key missing, zero post-extension verification failures, and approximately 180 days remaining. This closes the observed maintenance run but does not provide indefinite availability. Future entries require daily inspection and manual funded maintenance; Testnet resets can remove all state.
+
 After an explicitly authorized operation, verify each entry independently; do not infer success from transaction submission:
 
 ```bash

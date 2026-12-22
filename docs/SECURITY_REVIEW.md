@@ -220,3 +220,7 @@ The Phase 6C performance measurements and bounded-cache changes are documented i
 The permissionless maintenance utility is implemented at `scripts/storage-maintenance`. It defaults to inspection/dry-run, requires an explicit source account and `CONFIRM_MAINTENANCE=YES` for submission, and enforces bounded batches. Deterministic safety tests passed. The utility does not add privileged contract logic or claim that all persistent keys can be enumerated.
 
 The installed Stellar CLI is 30.1.0. A read-only Testnet inspection of the deployed contract was attempted with the public Soroban endpoint but returned `client error (Connect)` in this environment. TTL values and entry availability therefore remain unverified here and must be checked from a network-enabled operator environment before deployment. No live maintenance transaction was submitted.
+
+## Phase 7A storage maintenance closure — 2026-12-22
+
+Operator-provided live evidence confirms direct CLI maintenance: contract `CC7ZWGMEIVAZMSHPIKA6SV7PMSDBTCDVDYE7NXBHEOJYEPJ6CXDW7X3P`, WASM hash `26a6e99535de2c650a09941450b85e8b02075abb87060f2359a85e74d7258eb3`, transaction `b913ce0f2efb239349d479336af5da6e8640d6c8ed07502da1c40165a5e439ad`. Instance live-until `9488961`, WASM `9488964`, persistent data `9489360`; 15 candidate keys, 14 extended, Alice's Following key missing, and zero post-extension verification failures. Approximate remaining TTL was 180 days. This is operator evidence and not a fresh independent RPC fetch in this environment.
