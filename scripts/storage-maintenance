@@ -14,7 +14,7 @@ Options:
   --network NAME                 Network alias (default: testnet)
   --rpc-url URL                  Override the RPC endpoint
   --network-passphrase PASS      Passphrase required with --rpc-url
-  --key-xdr FILE                 One exact persistent LedgerKey XDR per line
+  --key-xdr FILE                 One exact persistent ScVal XDR per line
   --ledgers N                    Extension target; must be below maximum TTL
   --max-ttl N                    Network maximum TTL (default: 3110400)
   --batch-size N                 Maximum keys in one bounded batch (default: 25)
@@ -23,7 +23,7 @@ Options:
   -h, --help                    Show this help
 
 Inspection never submits transactions. The utility does not derive guessed keys;
-generate LedgerKey XDR from the contract's Rust Key definition and inventory.
+generate ScVal XDR from the contract's Rust Key definition and inventory.
 EOF
 }
 if [[ $# -eq 0 || "$1" == "-h" || "$1" == "--help" ]]; then usage; exit 0; fi
@@ -60,6 +60,15 @@ run_or_print() {
   if (( EXECUTE == 0 )); then printf '+ '; printf '%q ' "$@"; printf '\n';
   else [[ "${CONFIRM_MAINTENANCE:-}" == YES ]] || { echo "Refusing submission: set CONFIRM_MAINTENANCE=YES explicitly." >&2; exit 3; }; "$@"; fi
 }
+read_inventory_key() {
+  local line=$1 key
+  [[ -z "${line//[[:space:]]/}" || "$line" == \#* ]] && return 1
+  key="${line%%[[:space:]]#*}"
+  key="${key%${key##*[![:space:]]}}"
+  [[ "$key" =~ ^[A-Za-z0-9+/]+={0,2}$ ]] || { echo "Malformed storage-key XDR" >&2; return 2; }
+  node "$(dirname "$0")/validate-storage-key.mjs" "$key" || { echo "Invalid ScVal storage-key XDR" >&2; return 2; }
+  printf '%s' "$key"
+}
 case "$ACTION" in
   inspect)
     echo "== contract instance (separate entry) =="
@@ -73,16 +82,16 @@ case "$ACTION" in
   plan)
     [[ -n "$SOURCE" && -n "$KEY_FILE" && -n "$LEDGERS" && -f "$KEY_FILE" ]] || { echo "--source, --key-xdr, --ledgers and an existing key file are required" >&2; exit 2; }
     count=0
-    while IFS= read -r key || [[ -n "$key" ]]; do
-      [[ -z "$key" || "$key" == \#* ]] && continue
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      key=$(read_inventory_key "$line") || { [[ $? -eq 1 ]] && continue || exit 2; }
       ((count+=1)); (( count <= BATCH_SIZE )) || { echo "Batch limit exceeded ($BATCH_SIZE); use a bounded key file batch." >&2; exit 2; }
       run_or_print stellar contract extend --id "$CONTRACT" --key-xdr "$key" --durability persistent --ledgers-to-extend "$LEDGERS" --source-account "$SOURCE" --network "$NETWORK" "${cli_network_args[@]}"
     done < "$KEY_FILE";;
   restore)
     [[ -n "$SOURCE" && -n "$KEY_FILE" && -f "$KEY_FILE" ]] || { echo "--source, --key-xdr and an existing key file are required" >&2; exit 2; }
     count=0
-    while IFS= read -r key || [[ -n "$key" ]]; do
-      [[ -z "$key" || "$key" == \#* ]] && continue
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      key=$(read_inventory_key "$line") || { [[ $? -eq 1 ]] && continue || exit 2; }
       ((count+=1)); (( count <= BATCH_SIZE )) || { echo "Batch limit exceeded ($BATCH_SIZE); use a bounded key file batch." >&2; exit 2; }
       run_or_print stellar contract restore --id "$CONTRACT" --key-xdr "$key" --durability persistent --source-account "$SOURCE" --network "$NETWORK" "${cli_network_args[@]}"
     done < "$KEY_FILE";;

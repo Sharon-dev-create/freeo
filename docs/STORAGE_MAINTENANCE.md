@@ -18,7 +18,7 @@ scripts/storage-maintenance restore --contract "$FREEO_CONTRACT_ID" --source kee
   --key-xdr archived-keys.xdr.txt
 ```
 
-`--key-xdr` is a file containing one base64 XDR `ScVal` storage key per line. Blank lines and comments are ignored. The utility prints commands and never submits them unless both `--execute` and `CONFIRM_MAINTENANCE=YES` are explicitly supplied:
+`--key-xdr` is a file containing one base64 XDR `ScVal` storage key per line. Blank lines and standalone comments are ignored; inline comments are also stripped defensively before validation. The utility validates each ScVal before constructing the CLI argument array and never submits commands unless both `--execute` and `CONFIRM_MAINTENANCE=YES` are explicitly supplied:
 
 ```bash
 CONFIRM_MAINTENANCE=YES scripts/storage-maintenance restore \
@@ -83,7 +83,7 @@ FREEO_KNOWN_POSTS=3 \
 node scripts/storage-key-inventory.mjs freeo-alice freeo-bob freeo-topgee
 ```
 
-The generator reports counts and writes one deduplicated base64 `ScVal` XDR per line, followed by a comment describing its category. It includes `Profile` and `Following` for each supplied account, `Handle(alice|bob|topgee)`, `Post(1..FREEO_KNOWN_POSTS)`, and `Latest`. Likes require explicit owner/post pairs from confirmed protocol activity and are intentionally not guessed; add those pairs to the generator inventory before production maintenance. A failed alias lookup or RPC discovery must be treated as incomplete coverage, not as a missing ledger entry.
+The generator reports counts and writes one deduplicated base64 `ScVal` XDR per line. It includes `Profile` and `Following` for each supplied account, `Handle(alice|bob|topgee)`, `Post(1..FREEO_KNOWN_POSTS)`, and `Latest`. Likes require explicit owner/post pairs from confirmed protocol activity and are intentionally not guessed; add those pairs to the generator inventory before production maintenance. A failed alias lookup or RPC discovery must be treated as incomplete coverage, not as a missing ledger entry.
 
 The generator itself is deterministic and read-only. `scripts/storage-key-inventory.test.sh` verifies exact category counts, valid base64 output and deduplication. It does not claim that the generated keys exist on-chain; inspect each key before planning maintenance.
 

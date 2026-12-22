@@ -47,7 +47,7 @@ for (const raw of resolved) {
 for (const handle of ['alice', 'bob', 'topgee']) add('Handle', handle, `Handle(${handle})`);
 for (let id = 1; id <= Number(process.env.FREEO_KNOWN_POSTS ?? 3); id += 1) add('Post', id, `Post(${id})`);
 
-const lines = [...rows.values()].map(row => `${row.xdr} # ${row.category} ${row.label}`);
+const lines = [...rows.values()].map(row => row.xdr);
 fs.writeFileSync(output, `${lines.join('\n')}\n`, { mode: 0o600 });
 const counts = {};
 for (const row of rows.values()) counts[row.category] = (counts[row.category] ?? 0) + 1;
