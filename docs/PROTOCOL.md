@@ -1,4 +1,4 @@
-# Freeo Protocol v0.1 (draft)
+# Freeo Protocol v0.1
 
 Freeo is a provisional project name. The protocol, rather than a hosted website,
 is the authoritative source for identity, text, relationships, and reactions.
@@ -39,6 +39,17 @@ posts, display byte limits accurately, and escape user-generated text.
 - follow, unfollow, get_following, is_following
 - set_like, is_liked
 
+The deployed Testnet contract is `CC7ZWGMEIVAZMSHPIKA6SV7PMSDBTCDVDYE7NXBHEOJYEPJ6CXDW7X3P`; the network passphrase is `Test SDF Network ; September 2015`. An independent client can call these methods through any compatible Soroban RPC by building a simulation transaction from a public source account. The repository's read-only example is:
+
+```bash
+FREEO_READ_SOURCE_ACCOUNT=G... node scripts/freeo-reader.mjs profile --handle alice
+FREEO_READ_SOURCE_ACCOUNT=G... node scripts/freeo-reader.mjs profile --address G...
+FREEO_READ_SOURCE_ACCOUNT=G... node scripts/freeo-reader.mjs post --id 3 --json
+FREEO_READ_SOURCE_ACCOUNT=G... node scripts/freeo-reader.mjs timeline --limit 10
+```
+
+No wallet, private key, frontend server or database is required for these reads. `--source` is a public simulation account only. The independent reader supports profile, post and bounded timeline reads because those are the contract's public read interface; it does not invent transaction hashes or historical ledger metadata.
+
 timeline(before, limit) returns at most ten descending posts. The cursor is
 exclusive; omit it for the first page. Pass next_before back for the next page.
 Retracted posts remain placeholders. Clients can hide them. Following-only feeds
@@ -55,6 +66,8 @@ does not implement a TTL maintenance process; verify restoration behavior agains
 your chosen RPC and CLI and add a permissionless renewal strategy before launch.
 A page can fail if a required entry cannot be restored by the transaction path.
 No data-retention or permanent-availability promise is made.
+
+Freeo's storage maintenance utility is inspection-first and permissionless. It can plan extension/restoration for supplied exact storage keys, but it cannot enumerate arbitrary addresses or reaction pairs. The contract instance, WASM and persistent entries have separate lifetimes. Operators should inspect daily, maintain an independent inventory from confirmed protocol activity and fund maintenance operations. Testnet resets can remove state.
 
 Text is deliberately stored on-chain so this MVP has no separate content
 availability layer. This makes publishing costly relative to off-chain signed
@@ -74,3 +87,7 @@ No token contract, custody, or creator payment logic is implemented yet.
 5. The primary web client can be closed; the independent client remains able to
    read and publish using the same contract ID.
 6. Testnet deployment, transaction hashes, contract ID, and test logs are recorded.
+
+## Verification semantics
+
+The post-detail page's “Verify on Stellar” control re-reads `get_post` directly through the configured RPC and compares ID, author, body, timestamp, reply parent and retraction flag with the displayed record. Results are explicitly `not checked`, `checking`, `record matches`, `record differs`, `record unavailable` or `verification failed`. A match demonstrates consistency with the queried contract state; it is not a cryptographic proof or identity verification. Public addresses and activity may be linkable. Freeo provides pseudonymity, not cryptographic anonymity.

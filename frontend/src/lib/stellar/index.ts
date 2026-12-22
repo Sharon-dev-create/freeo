@@ -10,4 +10,6 @@ export { clearReactionCache, invalidateReaction, reactionFor } from "./reaction-
 export { isRetracted, markRetracted, subscribeRetractions } from "./retraction-cache";
 export { verifyPostRecord } from "./verification";
 export type { PostVerification, VerificationStatus } from "./verification";
+export { AppreciationService, assertPaymentRecipient, parseXlmAmount, stroopsToXlm } from "./payment";
+export type { AppreciationAmount, AppreciationPhase, AppreciationState } from "./payment";
 export type { ContractPage, ContractPost, ContractProfile } from "./types";
