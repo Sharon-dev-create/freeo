@@ -36,6 +36,20 @@ scripts/storage-maintenance inspect --contract "$FREEO_CONTRACT_ID" \
 
 `--batch-size` defaults to 25 and bounds every planning or execution batch. The utility accepts explicit key XDR because Soroban does not provide an application-level iterator for all contract keys; it will not guess an unbounded key range.
 
+`--help` is configuration-free and exits 0. Extension targets must be strictly less than the configured maximum TTL, so the acceptance target is `3110399` when the network reports a maximum of `3110400`. The utility treats the contract instance, contract WASM, and persistent application entries as separate maintenance classes:
+
+```bash
+scripts/storage-maintenance plan-instance --contract "$FREEO_CONTRACT_ID" \
+  --source "$MAINTENANCE_SOURCE" --ledgers 3110399
+scripts/storage-maintenance plan-wasm --contract "$FREEO_CONTRACT_ID" \
+  --source "$MAINTENANCE_SOURCE" --ledgers 3110399
+scripts/storage-maintenance plan --contract "$FREEO_CONTRACT_ID" \
+  --source "$MAINTENANCE_SOURCE" --key-xdr freeo-persistent-keys.xdr \
+  --ledgers 3110399
+```
+
+These commands are dry-run plans. The instance command emits the CLI’s instance extension operation. WASM maintenance requires the deployed code hash obtained by inspection; the placeholder must be replaced only after that hash is verified. Persistent data uses `--key-xdr` entries and each generated command is independently inspectable.
+
 The source account only pays the network and rent fees. It is not an administrator and does not receive authority over Freeo state. Any Stellar account can submit a valid TTL extension operation for contract entries; the operator must fund its own source account and protect its normal account credentials.
 
 ## Inventory and TTL policy
@@ -55,6 +69,15 @@ The contract key categories are:
 
 The utility deliberately does not claim to enumerate every application key. RPC/CLI inspection can fetch a supplied key or the instance/code entries, but the contract exposes no key iterator and reaction keys cannot be reconstructed from public aggregates. Operators need an independent append-only inventory of registered addresses, handles, post IDs, and observed reactions. A missing inventory entry must not be treated as proof that the ledger entry was deleted.
 
+The authoritative Rust definition is `contracts/social/src/lib.rs`, enum `Key`: `Profile(Address)`, `Handle(String)`, `Following(Address)`, `Post(u64)`, `Latest`, and `Like(Address,u64)`. Operators must generate each persistent `LedgerKey` XDR with a Soroban SDK/XDR encoder using those exact variants and their exact types; this utility intentionally refuses to invent encodings. The inventory should contain:
+
+- one `Profile(Address)` and one `Handle(String)` key for every registered profile;
+- `Post(u64)` keys for every observed ID, including replies, plus `Latest`;
+- `Following(Address)` for each account whose relationship list exists;
+- `Like(Address,u64)` for each observed reaction state.
+
+New entries are discovered from confirmed registration, publication, follow and reaction transaction results/events, and from periodic bounded timeline/profile scans. The operator appends the exact encoded key to the inventory, inspects its TTL, and adds it to the next bounded dry-run batch. There is no safe “scan every possible address/reaction” operation.
+
 Operators should read current network settings before choosing a target TTL. Do not hard-code Protocol 30 lifetime values: validators can change limits and fees. Schedule inspection comfortably inside the minimum persistent lifetime, batch only within transaction footprint/resource limits, serialize jobs using the same source account, and re-read entries after successful operations.
 
 ## Restoration requirements and costs
@@ -68,6 +91,16 @@ Operators should read current network settings before choosing a target TTL. Do 
 
 ## Validation and safety
 
-`stellar --version` reported Stellar CLI 30.1.0 / stellar-xdr 30.0.0. `bash -n scripts/storage-maintenance` passed. `scripts/storage-maintenance.test.sh` passed, covering dry-run safety, explicit confirmation, batch limits and invalid configuration. A read-only inspection was attempted for the deployed contract `CC7ZWG...7X3P` using `https://soroban-testnet.stellar.org`; the CLI returned `client error (Connect)` in this environment, so no ledger, TTL or contract-code result is claimed. No maintenance transaction was submitted during this work.
+`stellar --version` reported Stellar CLI 30.1.0 / stellar-xdr 30.0.0. The live acceptance inspection reported maximum TTL `3,110,400`, minimum persistent TTL `120,960`, instance live-until ledger `6,438,770`, and WASM live-until ledger `6,438,768` (approximately 3.5 days remaining at inspection time). No extension or restoration transaction was submitted. `bash -n scripts/storage-maintenance` and `scripts/storage-maintenance.test.sh` passed; the tests cover configuration-free help, dry-run safety, explicit confirmation, batch limits and max-TTL-minus-one enforcement.
+
+After an explicitly authorized operation, verify each entry independently; do not infer success from transaction submission:
+
+```bash
+stellar ledger entry fetch contract-data --contract "$FREEO_CONTRACT_ID" \
+  --key-xdr "$KEY_XDR" --network testnet --output json
+stellar ledger entry fetch contract-data --contract "$FREEO_CONTRACT_ID" \
+  --instance --network testnet --output json
+stellar contract info hash --id "$FREEO_CONTRACT_ID" --network testnet
+```
 
 The current deployed contract source still lacks contract-native TTL maintenance, so long-term availability remains an operational responsibility. This utility does not add an administrator, centralized service, contract method, or automatic scheduler.

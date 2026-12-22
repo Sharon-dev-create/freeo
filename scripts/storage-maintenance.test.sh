@@ -18,6 +18,8 @@ printf '# bounded test batch\nkey-one\nkey-two\n' > "$KEYS"
 
 [[ -x "$ROOT/scripts/storage-maintenance" ]]
 bash -n "$ROOT/scripts/storage-maintenance"
+bash "$ROOT/scripts/storage-maintenance" --help > "$TMP/help.out" 2>&1
+grep -q -- '--max-ttl' "$TMP/help.out"
 
 FAKE_LOG="$LOG" PATH="$TMP:$PATH" bash "$ROOT/scripts/storage-maintenance" plan \
   --contract CTEST --source GTEST --key-xdr "$KEYS" --ledgers 100 --batch-size 2 > "$TMP/plan.out"
@@ -42,5 +44,11 @@ if PATH="$TMP:$PATH" bash "$ROOT/scripts/storage-maintenance" plan \
   echo 'invalid batch size unexpectedly accepted' >&2; exit 1
 fi
 grep -q 'positive integer' "$TMP/invalid.out"
+
+if PATH="$TMP:$PATH" bash "$ROOT/scripts/storage-maintenance" plan \
+  --contract CTEST --source GTEST --key-xdr "$KEYS" --ledgers 3110400 >"$TMP/ttl.out" 2>&1; then
+  echo 'maximum TTL was accepted instead of max-minus-one enforcement' >&2; exit 1
+fi
+grep -q 'less than maximum TTL' "$TMP/ttl.out"
 
 echo 'storage-maintenance deterministic tests passed'

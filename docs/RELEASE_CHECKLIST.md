@@ -50,7 +50,7 @@ Production dependency audit is clean after targeted overrides: `pnpm audit --pro
 
 Severity: Medium. Contract persistent entries are not extended/restored by the contract. Profiles, handles, posts, relationships, reactions, and the latest-post key can archive after TTL expiry. A funded and monitored operational TTL extension/restoration process is required for a durable deployment. Details are in `docs/SECURITY_REVIEW.md` finding F-01.
 
-Phase 6E provides a permissionless, inspection-first maintenance utility at `scripts/storage-maintenance`. It does not remove this operational risk: complete key inventory, funded operator coverage, and live read-only TTL verification remain deployment prerequisites. No maintenance transaction was submitted.
+Phase 6E provides a permissionless, inspection-first maintenance utility at `scripts/storage-maintenance`. Live acceptance reported maximum TTL 3,110,400, minimum persistent TTL 120,960, instance live-until 6,438,770 and WASM live-until 6,438,768, with approximately 3.5 days remaining at inspection. The utility now has configuration-free help, max-TTL-minus-one validation, separate instance/WASM/persistent planning, and deterministic regression tests. This remains an operational release condition: a complete exact-key inventory, funded operator coverage and scheduled verification are required. No maintenance transaction was submitted.
 
 ### Blocker R-02 — Dependency advisories
 
