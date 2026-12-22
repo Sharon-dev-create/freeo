@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-/* Generate exact Soroban contract-data LedgerKey XDR from the Rust Key enum.
+/* Generate exact Soroban contract-data ScVal XDR from the Rust Key enum.
  * This file intentionally mirrors contracts/social/src/lib.rs: enum Key.
  * It never signs, submits, or mutates a transaction.
  */
@@ -26,14 +26,6 @@ function keyScVal(kind, value) {
   throw new Error(`unsupported Rust Key variant: ${kind}`);
 }
 
-function ledgerKey(scVal) {
-  return xdr.LedgerKey.contractData(new xdr.LedgerKeyContractData({
-    contract: StrKey.decodeContract(CONTRACT),
-    key: scVal,
-    durability: xdr.ContractDataDurability.persistent(),
-  })).toXDR('base64');
-}
-
 function aliasAddress(alias) {
   if (/^G[A-Z2-7]{55}$/.test(alias)) return alias;
   return execFileSync('stellar', ['keys', 'address', alias], { encoding: 'utf8' }).trim();
@@ -42,7 +34,7 @@ function aliasAddress(alias) {
 const rows = new Map();
 function add(category, value, label) {
   const account = category === 'Profile' || category === 'Following' || category === 'Like' ? value : undefined;
-  const xdrKey = ledgerKey(keyScVal(category, value));
+  const xdrKey = keyScVal(category, value).toXDR('base64');
   rows.set(xdrKey, { category, label, xdr: xdrKey });
 }
 

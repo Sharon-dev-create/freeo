@@ -18,7 +18,7 @@ scripts/storage-maintenance restore --contract "$FREEO_CONTRACT_ID" --source kee
   --key-xdr archived-keys.xdr.txt
 ```
 
-`--key-xdr` is a file containing one base64 XDR ledger key per line. Blank lines and comments are ignored. The utility prints commands and never submits them unless both `--execute` and `CONFIRM_MAINTENANCE=YES` are explicitly supplied:
+`--key-xdr` is a file containing one base64 XDR `ScVal` storage key per line. Blank lines and comments are ignored. The utility prints commands and never submits them unless both `--execute` and `CONFIRM_MAINTENANCE=YES` are explicitly supplied:
 
 ```bash
 CONFIRM_MAINTENANCE=YES scripts/storage-maintenance restore \
@@ -69,7 +69,36 @@ The contract key categories are:
 
 The utility deliberately does not claim to enumerate every application key. RPC/CLI inspection can fetch a supplied key or the instance/code entries, but the contract exposes no key iterator and reaction keys cannot be reconstructed from public aggregates. Operators need an independent append-only inventory of registered addresses, handles, post IDs, and observed reactions. A missing inventory entry must not be treated as proof that the ledger entry was deleted.
 
-The authoritative Rust definition is `contracts/social/src/lib.rs`, enum `Key`: `Profile(Address)`, `Handle(String)`, `Following(Address)`, `Post(u64)`, `Latest`, and `Like(Address,u64)`. Operators must generate each persistent `LedgerKey` XDR with a Soroban SDK/XDR encoder using those exact variants and their exact types; this utility intentionally refuses to invent encodings. The inventory should contain:
+### Generating the persistent key inventory
+
+Use `scripts/storage-key-inventory.mjs`. It constructs `LedgerKey` XDR through the installed Stellar SDK and mirrors the exact Rust `Key` variants; it does not contain hand-written base64 values. Account arguments may be public `G...` addresses or local Stellar CLI aliases:
+
+```bash
+stellar keys address freeo-alice
+stellar keys address freeo-bob
+stellar keys address freeo-topgee
+
+FREEO_KEY_OUTPUT=freeo-persistent-keys.xdr \
+FREEO_KNOWN_POSTS=3 \
+node scripts/storage-key-inventory.mjs freeo-alice freeo-bob freeo-topgee
+```
+
+The generator reports counts and writes one deduplicated base64 `ScVal` XDR per line, followed by a comment describing its category. It includes `Profile` and `Following` for each supplied account, `Handle(alice|bob|topgee)`, `Post(1..FREEO_KNOWN_POSTS)`, and `Latest`. Likes require explicit owner/post pairs from confirmed protocol activity and are intentionally not guessed; add those pairs to the generator inventory before production maintenance. A failed alias lookup or RPC discovery must be treated as incomplete coverage, not as a missing ledger entry.
+
+The generator itself is deterministic and read-only. `scripts/storage-key-inventory.test.sh` verifies exact category counts, valid base64 output and deduplication. It does not claim that the generated keys exist on-chain; inspect each key before planning maintenance.
+
+Inspect the generated entries:
+
+```bash
+while IFS= read -r line; do
+  [[ -z "$line" || "$line" == \#* ]] && continue
+  key=${line%% #*}
+  stellar ledger entry fetch contract-data --contract "$FREEO_CONTRACT_ID" \
+    --key-xdr "$key" --network testnet --output json
+done < freeo-persistent-keys.xdr
+```
+
+The authoritative Rust definition is `contracts/social/src/lib.rs`, enum `Key`: `Profile(Address)`, `Handle(String)`, `Following(Address)`, `Post(u64)`, `Latest`, and `Like(Address,u64)`. Operators must generate each persistent storage-key `ScVal` XDR with a Soroban SDK/XDR encoder using those exact variants and their exact types; this utility intentionally refuses to invent encodings. The inventory should contain:
 
 - one `Profile(Address)` and one `Handle(String)` key for every registered profile;
 - `Post(u64)` keys for every observed ID, including replies, plus `Latest`;
