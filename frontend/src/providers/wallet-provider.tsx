@@ -5,7 +5,7 @@ import type { ContractProfile } from "@/lib/stellar";
 export { walletMutationReady } from "./wallet-state";
 
 import type { WalletStatus } from "./wallet-state";
-type WalletState = { available: boolean; address: string | null; network: string | null; status: WalletStatus; error: string | null; profile: ContractProfile | null; profileLoading: boolean; connect: () => Promise<void>; disconnect: () => void };
+type WalletState = { available: boolean; address: string | null; network: string | null; status: WalletStatus; error: string | null; profile: ContractProfile | null; profileLoading: boolean; retryProfile: () => void; connect: () => Promise<void>; disconnect: () => void };
 const WalletContext = createContext<WalletState | undefined>(undefined);
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
@@ -26,9 +26,12 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     }
     setError(null); setProfileLoading(true);
     try { const nextProfile = await profileForAddress(nextAddress); if (request !== accountRequest.current) return; setProfile(nextProfile); setStatus("connected"); }
-    catch { if (request === accountRequest.current) { setProfile(null); setStatus("connected"); } }
+    catch (reason) { if (request === accountRequest.current) { setProfile(null); setStatus("profile-error"); setError(reason instanceof Error ? reason.message : "Profile lookup failed."); } }
     finally { if (request === accountRequest.current) setProfileLoading(false); }
   }, []);
+  const retryProfile = useCallback(() => {
+    if (address && network) void applyAccount(address, network, network === stellarConfig.network ? stellarConfig.networkPassphrase : undefined);
+  }, [address, network, applyAccount]);
 
   useEffect(() => {
     let watcher: { stop: () => void; watch: (callback: (params: { address: string; network: string }) => unknown) => unknown } | undefined;
@@ -73,7 +76,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     try { const api = await import("@stellar/varial-sdk"); await api.disconnect(); } catch { /* local state still must clear */ }
     setAddress(null); setNetwork(null); setProfile(null); setProfileLoading(false); setStatus("idle"); setError(null);
   }, []);
-  const value = useMemo(() => ({ available, address, network, status, error, profile, profileLoading, connect, disconnect }), [available, address, network, status, error, profile, profileLoading, connect, disconnect]);
+  const value = useMemo(() => ({ available, address, network, status, error, profile, profileLoading, retryProfile, connect, disconnect }), [available, address, network, status, error, profile, profileLoading, retryProfile, connect, disconnect]);
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 }
 export function useWallet() { const value = useContext(WalletContext); if (!value) throw new Error("useWallet must be used inside WalletProvider"); return value; }

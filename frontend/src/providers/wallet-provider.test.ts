@@ -8,6 +8,7 @@ describe("wallet mutation readiness", () => {
     expect(walletMutationReady({ address: "GOWNER", status: "wrong-network", profile, profileLoading: false })).toBe(false);
     expect(walletMutationReady({ address: "GOWNER", status: "connected", profile: null, profileLoading: false })).toBe(false);
     expect(walletMutationReady({ address: "GOWNER", status: "connected", profile, profileLoading: true })).toBe(false);
+    expect(walletMutationReady({ address: "GOWNER", status: "profile-error", profile: null, profileLoading: false })).toBe(false);
     expect(walletMutationReady({ address: "GOWNER", status: "connected", profile, profileLoading: false })).toBe(true);
   });
 
