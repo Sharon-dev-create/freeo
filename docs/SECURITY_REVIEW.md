@@ -176,6 +176,34 @@ The production findings are real installed-version findings, but applicability d
 
 The contract review remains complete as an internal review only; no independent professional audit is claimed. No contract logic, deployment, or live transaction was changed.
 
+## Phase 6D dependency remediation — 2026-12-22
+
+The supplied 27-advisory full report and 11-advisory production report were remediated with targeted pnpm workspace overrides and a compatible Vitest update. Fresh `pnpm audit --prod` passed with zero advisories. Fresh full `pnpm audit` retains three moderate development-only Vitest/`@vitest/mocker` advisories; these are not suppressed and are documented in `docs/DEPENDENCY_SECURITY.md`. Frozen install, TypeScript, ESLint, Vitest (24 tests), and production build all passed with exit code 0. No contract or live transaction was changed.
+
+## Dependency remediation follow-up — 2026-12-22
+
+The supplied `/tmp/freeo-audit.json` and `/tmp/freeo-production-audit.json` reports were mapped against `frontend/pnpm-lock.yaml`.
+
+- Production chains were `next -> postcss@8.4.31`, `@stellar/stellar-sdk@14.6.1 -> toml@3.0.0`, and wallet SDKs -> `semver` (`7.7.1`/`7.8.4`).
+- Development chains were `vitest@2.1.9 -> vite@5.4.21 -> esbuild@0.21.5`, plus `tinypool` and `@vitest/mocker`.
+- Targeted remediation added workspace overrides for `postcss@8.5.35`, `toml@5.0.1`, `semver@7.8.6`, and `tinypool@2.1.2`.
+- Vitest was updated to the minimum compatible patched line `3.2.7` (the requested `4.x` line was incompatible with this project’s existing Next.js JSX-preserve test transform).
+
+Fresh registry-enabled results after remediation:
+
+- `pnpm audit --prod` — passed with exit code 0; 0 info, low, moderate, high, or critical advisories.
+- `pnpm audit` — exit code 1 with 3 remaining moderate development-only advisories for Vitest 3.2.7 and `@vitest/mocker` 3.2.7. These do not ship in the production bundle, but remain open until the test transform can be upgraded to the patched Vitest 4.1.11/4.1.12 line without breaking the existing suite.
+
+Validation after the dependency changes:
+
+- `pnpm install --frozen-lockfile` — passed.
+- TypeScript — passed.
+- ESLint — passed, with the pre-existing Next.js plugin detection warning.
+- Vitest — passed: 7 files, 24 tests.
+- Production build — passed, exit code 0; 15 routes generated.
+
+No smart-contract logic, deployment, or live transaction was changed.
+
 ## Wallet regression stabilization — 2026-12-21
 
 - Mutation controls now use the restored provider profile state for follow/unfollow and bio updates rather than treating an address alone as an authorized registered session.
@@ -186,3 +214,9 @@ The contract review remains complete as an internal review only; no independent 
 Validation: `pnpm typecheck` passed; `pnpm lint` passed; `pnpm test` passed with 7 files and 24 tests; `pnpm build` passed with exit code 0 and 15 generated routes. No contract changes or live transactions were made.
 
 The Phase 6C performance measurements and bounded-cache changes are documented in [docs/PERFORMANCE_REVIEW.md](PERFORMANCE_REVIEW.md).
+
+## Phase 6E storage lifecycle management — 2026-12-22
+
+The permissionless maintenance utility is implemented at `scripts/storage-maintenance`. It defaults to inspection/dry-run, requires an explicit source account and `CONFIRM_MAINTENANCE=YES` for submission, and enforces bounded batches. Deterministic safety tests passed. The utility does not add privileged contract logic or claim that all persistent keys can be enumerated.
+
+The installed Stellar CLI is 30.1.0. A read-only Testnet inspection of the deployed contract was attempted with the public Soroban endpoint but returned `client error (Connect)` in this environment. TTL values and entry availability therefore remain unverified here and must be checked from a network-enabled operator environment before deployment. No live maintenance transaction was submitted.

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() { echo "Usage: $0 inspect --contract C... [--network testnet] [--rpc-url URL] [--network-passphrase PASS] | plan --contract C... --source ACCOUNT --key-xdr FILE --ledgers N | restore --contract C... --source ACCOUNT --key-xdr FILE [--execute]" >&2; exit 2; }
+command -v stellar >/dev/null || { echo "Install the Stellar CLI first." >&2; exit 1; }
+[[ $# -gt 0 ]] || usage
+ACTION=$1; shift; CONTRACT=""; SOURCE=""; NETWORK="testnet"; RPC_URL=""; NETWORK_PASSPHRASE=""; KEY_FILE=""; LEDGERS=""; BATCH_SIZE=25; EXECUTE=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --contract|--id) CONTRACT=${2:?missing contract ID}; shift 2;;
+    --source|--source-account) SOURCE=${2:?missing source account}; shift 2;;
+    --network) NETWORK=${2:?missing network}; shift 2;;
+    --rpc-url) RPC_URL=${2:?missing RPC URL}; shift 2;;
+    --network-passphrase) NETWORK_PASSPHRASE=${2:?missing network passphrase}; shift 2;;
+    --key-xdr) KEY_FILE=${2:?missing key file}; shift 2;;
+    --ledgers-to-extend|--ledgers) LEDGERS=${2:?missing ledger count}; shift 2;;
+    --batch-size) BATCH_SIZE=${2:?missing batch size}; shift 2;;
+    --execute) EXECUTE=1; shift;;
+    --dry-run) EXECUTE=0; shift;;
+    -h|--help) usage;;
+    *) echo "Unknown option: $1" >&2; usage;;
+  esac
+done
+[[ -n "$CONTRACT" ]] || { echo "--contract is required" >&2; exit 2; }
+[[ "$BATCH_SIZE" =~ ^[1-9][0-9]*$ ]] || { echo "--batch-size must be a positive integer" >&2; exit 2; }
+cli_network_args=(); [[ -n "$RPC_URL" ]] && cli_network_args+=(--rpc-url "$RPC_URL")
+[[ -n "$NETWORK_PASSPHRASE" ]] && cli_network_args+=(--network-passphrase "$NETWORK_PASSPHRASE")
+run_or_print() {
+  if (( EXECUTE == 0 )); then printf '+ '; printf '%q ' "$@"; printf '\n';
+  else [[ "${CONFIRM_MAINTENANCE:-}" == YES ]] || { echo "Refusing submission: set CONFIRM_MAINTENANCE=YES explicitly." >&2; exit 3; }; "$@"; fi
+}
+case "$ACTION" in
+  inspect)
+    stellar ledger entry fetch contract-data --contract "$CONTRACT" --instance --network "$NETWORK" "${cli_network_args[@]}" --output json || true
+    stellar contract info hash --id "$CONTRACT" --network "$NETWORK" "${cli_network_args[@]}" || true
+    stellar network settings --network "$NETWORK" "${cli_network_args[@]}" --output json || true
+    echo "Persistent key categories: Profile(Address), Handle(String), Post(u64), Latest, Following(Address), Like(Address,u64)."
+    echo "Complete key enumeration requires an independent key inventory; this utility never guesses keys or submits reads for an unbounded range.";;
+  plan)
+    [[ -n "$SOURCE" && -n "$KEY_FILE" && -n "$LEDGERS" && -f "$KEY_FILE" ]] || { echo "--source, --key-xdr, --ledgers and an existing key file are required" >&2; exit 2; }
+    count=0
+    while IFS= read -r key || [[ -n "$key" ]]; do
+      [[ -z "$key" || "$key" == \#* ]] && continue
+      ((count+=1)); (( count <= BATCH_SIZE )) || { echo "Batch limit exceeded ($BATCH_SIZE); use a bounded key file batch." >&2; exit 2; }
+      run_or_print stellar contract extend --id "$CONTRACT" --key-xdr "$key" --durability persistent --ledgers-to-extend "$LEDGERS" --source-account "$SOURCE" --network "$NETWORK" "${cli_network_args[@]}"
+    done < "$KEY_FILE";;
+  restore)
+    [[ -n "$SOURCE" && -n "$KEY_FILE" && -f "$KEY_FILE" ]] || { echo "--source, --key-xdr and an existing key file are required" >&2; exit 2; }
+    count=0
+    while IFS= read -r key || [[ -n "$key" ]]; do
+      [[ -z "$key" || "$key" == \#* ]] && continue
+      ((count+=1)); (( count <= BATCH_SIZE )) || { echo "Batch limit exceeded ($BATCH_SIZE); use a bounded key file batch." >&2; exit 2; }
+      run_or_print stellar contract restore --id "$CONTRACT" --key-xdr "$key" --durability persistent --source-account "$SOURCE" --network "$NETWORK" "${cli_network_args[@]}"
+    done < "$KEY_FILE";;
+  *) usage;;
+esac

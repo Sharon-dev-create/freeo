@@ -42,9 +42,15 @@ Use `frontend/` as the Vercel project root.
 
 ## Outstanding blockers and risks
 
+### Dependency remediation status
+
+Production dependency audit is clean after targeted overrides: `pnpm audit --prod` passed with exit code 0 and zero advisories. Full `pnpm audit` retains three moderate development-only Vitest/`@vitest/mocker` advisories because the patched Vitest 4 line is incompatible with the current JSX-preserve test transform. See `docs/DEPENDENCY_SECURITY.md`.
+
 ### Blocker R-01 — Contract TTL maintenance
 
 Severity: Medium. Contract persistent entries are not extended/restored by the contract. Profiles, handles, posts, relationships, reactions, and the latest-post key can archive after TTL expiry. A funded and monitored operational TTL extension/restoration process is required for a durable deployment. Details are in `docs/SECURITY_REVIEW.md` finding F-01.
+
+Phase 6E provides a permissionless, inspection-first maintenance utility at `scripts/storage-maintenance`. It does not remove this operational risk: complete key inventory, funded operator coverage, and live read-only TTL verification remain deployment prerequisites. No maintenance transaction was submitted.
 
 ### Blocker R-02 — Dependency advisories
 
