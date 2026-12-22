@@ -8,4 +8,6 @@ export { utf8Bytes, validateBio, validateHandle, validatePost } from "./validati
 export { formatPublicationTime } from "./time";
 export { clearReactionCache, invalidateReaction, reactionFor } from "./reaction-cache";
 export { isRetracted, markRetracted, subscribeRetractions } from "./retraction-cache";
+export { verifyPostRecord } from "./verification";
+export type { PostVerification, VerificationStatus } from "./verification";
 export type { ContractPage, ContractPost, ContractProfile } from "./types";
