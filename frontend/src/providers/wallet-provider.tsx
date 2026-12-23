@@ -4,6 +4,7 @@ import { profileForAddress, stellarConfig } from "@/lib/stellar";
 import type { ContractProfile } from "@/lib/stellar";
 export { walletMutationReady } from "./wallet-state";
 
+import { classifyWalletNetwork } from "./wallet-state";
 import type { WalletStatus } from "./wallet-state";
 type WalletState = { available: boolean; address: string | null; network: string | null; status: WalletStatus; error: string | null; profile: ContractProfile | null; profileLoading: boolean; retryProfile: () => void; connect: () => Promise<void>; disconnect: () => void };
 const WalletContext = createContext<WalletState | undefined>(undefined);
@@ -18,23 +19,23 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [profileLoading, setProfileLoading] = useState(false);
   const accountRequest = useRef(0);
 
-  const applyAccount = useCallback(async (nextAddress: string, nextNetwork: string, networkPassphrase?: string) => {
+  const applyAccount = useCallback(async (nextAddress: string, nextNetwork: string | null | undefined, networkPassphrase?: string | null) => {
     const request = ++accountRequest.current;
     setAddress(nextAddress); setNetwork(nextNetwork); setProfile(null);
-    if (networkPassphrase !== stellarConfig.networkPassphrase && nextNetwork !== stellarConfig.network) {
-      setStatus("wrong-network"); setError("Varial is not connected to Stellar Testnet."); return;
-    }
+    const networkStatus = classifyWalletNetwork(nextNetwork, networkPassphrase, stellarConfig.network, stellarConfig.networkPassphrase);
+    if (networkStatus === "network-unknown") { setStatus(networkStatus); setError("Varial network information is unavailable. Retry the wallet connection."); return; }
+    if (networkStatus === "wrong-network") { setStatus(networkStatus); setError("Varial is not connected to Stellar Testnet."); return; }
     setError(null); setProfileLoading(true);
     try { const nextProfile = await profileForAddress(nextAddress); if (request !== accountRequest.current) return; setProfile(nextProfile); setStatus("connected"); }
     catch (reason) { if (request === accountRequest.current) { setProfile(null); setStatus("profile-error"); setError(reason instanceof Error ? reason.message : "Profile lookup failed."); } }
     finally { if (request === accountRequest.current) setProfileLoading(false); }
   }, []);
   const retryProfile = useCallback(() => {
-    if (address && network) void applyAccount(address, network, network === stellarConfig.network ? stellarConfig.networkPassphrase : undefined);
+    if (address) void applyAccount(address, network, network === stellarConfig.network ? stellarConfig.networkPassphrase : undefined);
   }, [address, network, applyAccount]);
 
   useEffect(() => {
-    let watcher: { stop: () => void; watch: (callback: (params: { address: string; network: string }) => unknown) => unknown } | undefined;
+    let watcher: { stop: () => void; watch: (callback: (params: { address: string; network: string; networkPassphrase: string }) => unknown) => unknown } | undefined;
     let active = true;
     import("@stellar/varial-sdk").then(async api => {
       const connection = await api.isConnected();
@@ -44,12 +45,12 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       const [wallet, details] = await Promise.all([api.getAddress(), api.getNetworkDetails()]);
       if (!active) return;
       if (!wallet.error && !details.error) await applyAccount(wallet.address, details.network, details.networkPassphrase);
-      else setStatus("idle");
+      else setStatus(details.error ? "network-unknown" : "idle");
       watcher = new api.WatchWalletChanges(1500);
-      watcher.watch(({ address: nextAddress, network: nextNetwork }) => {
+      watcher.watch(({ address: nextAddress, network: nextNetwork, networkPassphrase: nextPassphrase }) => {
         if (!active) return;
         if (!nextAddress) { setAddress(null); setNetwork(null); setProfile(null); setStatus("idle"); setError(null); return; }
-        void applyAccount(nextAddress, nextNetwork);
+        void applyAccount(nextAddress, nextNetwork, nextPassphrase);
       });
     }).catch(() => { if (active) { setAvailable(false); setStatus("idle"); } });
     return () => { active = false; watcher?.stop(); };

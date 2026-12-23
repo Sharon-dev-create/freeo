@@ -32,7 +32,7 @@ export class AppreciationService {
       assertPaymentRecipient(sender,recipient); diagnose("wallet validation","passed");
       const profile=await paymentStage("recipient lookup",()=>getProfile(recipient)); if(!profile||profile.owner!==recipient)throw new Error("The recipient profile could not be verified from Stellar.");
       onState({phase:"preparing"}); const wallet=await import("@stellar/varial-sdk"); const network=await paymentStage("wallet validation",()=>wallet.getNetworkDetails());
-      if(network.error)throw new Error(network.error.message); if(network.networkPassphrase!==this.passphrase)throw new Error("Varial is not connected to Stellar Testnet.");
+      if(network.error)throw new Error(network.error.message); if(!network.networkPassphrase)throw new Error("Varial network information is unavailable. Retry the wallet connection."); if(network.networkPassphrase!==this.passphrase)throw new Error("Varial is not connected to Stellar Testnet.");
       const account=await paymentStage("sender account lookup",()=>this.horizon.loadAccount(sender)); await paymentStage("recipient account lookup",()=>this.horizon.loadAccount(recipient)); const fee=await paymentStage("fee retrieval",()=>this.horizon.fetchBaseFee());
       const operation=Operation.payment({destination:recipient,asset:Asset.native(),amount:stroopsToXlm(amount.stroops)});
       const prepared=await paymentStage("transaction construction",async()=>new TransactionBuilder(account,{fee:String(fee),networkPassphrase:this.passphrase}).addOperation(operation).setTimeout(30).build()); const preparedHash=prepared.hash().toString("hex");
