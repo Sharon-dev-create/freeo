@@ -41,18 +41,23 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       const connection = await api.isConnected();
       if (!active) return;
       setAvailable(connection.isConnected);
-      if (!connection.isConnected) { setStatus("idle"); return; }
+      if (!connection.isConnected) { setStatus("wallet-unavailable"); setError(null); return; }
+      const allowed = await api.isAllowed();
+      if (!active) return;
+      if (allowed.error) { setStatus("wallet-locked"); setError(allowed.error.message); }
+      if (!allowed.isAllowed) { setStatus("not-authorized"); setError(null); }
       const [wallet, details] = await Promise.all([api.getAddress(), api.getNetworkDetails()]);
       if (!active) return;
-      if (!wallet.error && !details.error) await applyAccount(wallet.address, details.network, details.networkPassphrase);
-      else setStatus(details.error ? "network-unknown" : "idle");
+      if (!allowed.isAllowed) { /* requestAccess remains an explicit user action */ }
+      else if (!wallet.error && !details.error) await applyAccount(wallet.address, details.network, details.networkPassphrase);
+      else if (wallet.error || details.error) { setStatus("wallet-locked"); setError((wallet.error ?? details.error)?.message ?? "Unlock Varial and retry."); }
       watcher = new api.WatchWalletChanges(1500);
       watcher.watch(({ address: nextAddress, network: nextNetwork, networkPassphrase: nextPassphrase }) => {
         if (!active) return;
         if (!nextAddress) { setAddress(null); setNetwork(null); setProfile(null); setStatus("idle"); setError(null); return; }
         void applyAccount(nextAddress, nextNetwork, nextPassphrase);
       });
-    }).catch(() => { if (active) { setAvailable(false); setStatus("idle"); } });
+    }).catch((reason) => { if (active) { setAvailable(false); setStatus("wallet-unavailable"); setError(reason instanceof Error ? reason.message : "Varial could not be reached."); } });
     return () => { active = false; watcher?.stop(); };
   }, [applyAccount]);
 
