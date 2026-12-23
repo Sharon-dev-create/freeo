@@ -78,6 +78,21 @@ Permissionless publishing entails spam and username squatting risk. There is no
 automatic spam-prevention mechanism here beyond transaction fees and bounds.
 No token contract, custody, or creator payment logic is implemented yet.
 
+## Direct appreciation payments
+
+Appreciate is separate from the Freeo contract: it constructs a direct native
+Stellar XLM Payment from the connected classic Stellar account to the author's
+on-chain profile owner address. It does not create a token, platform commission,
+payment database, public earnings counter, or post-specific memo. The recipient
+must be a valid existing classic Stellar account. Varial approval is explicit;
+the signed transaction is checked against the prepared transaction before
+submission, and the UI reports success only after confirmed execution.
+
+Amounts are converted to integer stroops and accept at most seven decimal
+places. Payments and addresses are public and traceable; they are not anonymous.
+Testnet XLM has no monetary value. A submitted transaction whose confirmation is
+uncertain must be checked by its hash before attempting another payment.
+
 ## Acceptance criteria
 
 1. Alice and Bob register independently, duplicate handles are rejected.
