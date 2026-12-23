@@ -21,7 +21,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const applyAccount = useCallback(async (nextAddress: string, nextNetwork: string | null | undefined, networkPassphrase?: string | null) => {
     const request = ++accountRequest.current;
-    setAddress(nextAddress); setNetwork(nextNetwork); setProfile(null);
+    setAddress(nextAddress); setNetwork(nextNetwork ?? null); setProfile(null);
     const networkStatus = classifyWalletNetwork(nextNetwork, networkPassphrase, stellarConfig.network, stellarConfig.networkPassphrase);
     if (networkStatus === "network-unknown") { setStatus(networkStatus); setError("Varial network information is unavailable. Retry the wallet connection."); return; }
     if (networkStatus === "wrong-network") { setStatus(networkStatus); setError("Varial is not connected to Stellar Testnet."); return; }
