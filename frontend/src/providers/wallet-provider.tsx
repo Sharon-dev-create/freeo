@@ -22,6 +22,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const applyAccount = useCallback(async (nextAddress: string, nextNetwork: string | null | undefined, networkPassphrase?: string | null) => {
     const request = ++accountRequest.current;
     setAddress(nextAddress); setNetwork(nextNetwork ?? null); setProfile(null);
+    if (process.env.NEXT_PUBLIC_FREEO_PAYMENT_DIAGNOSTICS === "true") console.info("[Freeo Wallet] network validation", { source: "provider", network: nextNetwork ?? null, networkPassphrase: networkPassphrase ?? null, expectedNetwork: stellarConfig.network, expectedPassphrase: stellarConfig.networkPassphrase });
     const networkStatus = classifyWalletNetwork(nextNetwork, networkPassphrase, stellarConfig.network, stellarConfig.networkPassphrase);
     if (networkStatus === "network-unknown") { setStatus(networkStatus); setError("Varial network information is unavailable. Retry the wallet connection."); return; }
     if (networkStatus === "wrong-network") { setStatus(networkStatus); setError("Varial is not connected to Stellar Testnet."); return; }
@@ -52,10 +53,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       else if (!wallet.error && !details.error) await applyAccount(wallet.address, details.network, details.networkPassphrase);
       else if (wallet.error || details.error) { setStatus("wallet-locked"); setError((wallet.error ?? details.error)?.message ?? "Unlock Varial and retry."); }
       watcher = new api.WatchWalletChanges(1500);
-      watcher.watch(({ address: nextAddress, network: nextNetwork, networkPassphrase: nextPassphrase }) => {
+      watcher.watch(async ({ address: nextAddress, network: nextNetwork, networkPassphrase: nextPassphrase }) => {
         if (!active) return;
         if (!nextAddress) { setAddress(null); setNetwork(null); setProfile(null); setStatus("idle"); setError(null); return; }
-        void applyAccount(nextAddress, nextNetwork, nextPassphrase);
+        if (nextPassphrase) void applyAccount(nextAddress, nextNetwork, nextPassphrase);
+        else { const details = await api.getNetworkDetails(); if (active && !details.error) void applyAccount(nextAddress, details.network, details.networkPassphrase); else if (active) { setStatus("network-unknown"); setError("Varial network information is unavailable. Retry the wallet connection."); } }
       });
     }).catch((reason) => { if (active) { setAvailable(false); setStatus("wallet-unavailable"); setError(reason instanceof Error ? reason.message : "Varial could not be reached."); } });
     return () => { active = false; watcher?.stop(); };

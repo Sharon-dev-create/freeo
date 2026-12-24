@@ -5,6 +5,8 @@ const profile = { owner: "GOWNER", handle: "owner", bio: "" };
 describe("wallet mutation readiness", () => {
   it("requires an exact known Testnet identifier and passphrase", () => {
     expect(classifyWalletNetwork("testnet", "Test SDF Network ; September 2015", "testnet", "Test SDF Network ; September 2015")).toBe("connected");
+    expect(classifyWalletNetwork("TESTNET", "Test SDF Network ; September 2015", "testnet", "Test SDF Network ; September 2015")).toBe("connected");
+    expect(classifyWalletNetwork("TESTNET", " Test SDF Network ; September 2015", "testnet", "Test SDF Network ; September 2015")).toBe("wrong-network");
     expect(classifyWalletNetwork("mainnet", "Public Global Stellar Network ; September 2015", "testnet", "Test SDF Network ; September 2015")).toBe("wrong-network");
     expect(classifyWalletNetwork(undefined, undefined, "testnet", "Test SDF Network ; September 2015")).toBe("network-unknown");
   });
