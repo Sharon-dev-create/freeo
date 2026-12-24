@@ -12,6 +12,6 @@ export { verifyPostRecord } from "./verification";
 export type { PostVerification, VerificationStatus } from "./verification";
 export { AppreciationService, assertPaymentRecipient, parseXlmAmount, stroopsToXlm } from "./payment";
 export type { AppreciationAmount, AppreciationPhase, AppreciationState } from "./payment";
-export { appreciationMemo, decodeAppreciationMemo, getAppreciationCounts } from "./appreciation-counts";
+export { appreciationMemo, decodeAppreciationMemo, getAppreciationCounts, invalidateAppreciationCounts, subscribeAppreciationCounts } from "./appreciation-counts";
 export type { AppreciationCountState } from "./appreciation-counts";
 export type { ContractPage, ContractPost, ContractProfile } from "./types";
