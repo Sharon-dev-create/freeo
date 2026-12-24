@@ -1,7 +1,8 @@
-import { Asset, Horizon, Networks, Operation, StrKey, Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
+import { Asset, Horizon, Memo, Networks, Operation, StrKey, Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import { stellarConfig } from "./config";
 import { friendlyStellarError } from "./errors";
 import { getProfile } from "./read-client";
+import { appreciationMemo } from "./appreciation-counts";
 
 export type AppreciationAmount={stroops:bigint;display:string};
 export type AppreciationPhase="preparing"|"awaiting-wallet"|"submitting"|"awaiting-confirmation"|"confirmed"|"rejected"|"failed"|"confirmation-unavailable";
@@ -26,7 +27,7 @@ export function assertPaymentRecipient(sender:string,recipient:string){if(!StrKe
 export class AppreciationService {
   private readonly horizon=new Horizon.Server(stellarConfig.horizonUrl);
   private readonly passphrase=stellarConfig.networkPassphrase||Networks.TESTNET;
-  async execute(sender:string,recipient:string,amount:AppreciationAmount,onState:(state:AppreciationState)=>void):Promise<AppreciationState>{
+  async execute(sender:string,recipient:string,amount:AppreciationAmount,onState:(state:AppreciationState)=>void,postId?:bigint):Promise<AppreciationState>{
     if(paymentInFlight)throw new Error("An appreciation payment is already pending."); paymentInFlight=true;
     try {
       assertPaymentRecipient(sender,recipient); diagnose("wallet validation","passed");
@@ -35,7 +36,7 @@ export class AppreciationService {
       if(network.error)throw new Error(network.error.message); if(!network.networkPassphrase)throw new Error("Varial network information is unavailable. Retry the wallet connection."); if(network.networkPassphrase!==this.passphrase)throw new Error("Varial is not connected to Stellar Testnet.");
       const account=await paymentStage("sender account lookup",()=>this.horizon.loadAccount(sender)); await paymentStage("recipient account lookup",()=>this.horizon.loadAccount(recipient)); const fee=await paymentStage("fee retrieval",()=>this.horizon.fetchBaseFee());
       const operation=Operation.payment({destination:recipient,asset:Asset.native(),amount:stroopsToXlm(amount.stroops)});
-      const prepared=await paymentStage("transaction construction",async()=>new TransactionBuilder(account,{fee:String(fee),networkPassphrase:this.passphrase}).addOperation(operation).setTimeout(30).build()); const preparedHash=prepared.hash().toString("hex");
+      const builder=new TransactionBuilder(account,{fee:String(fee),networkPassphrase:this.passphrase}).addOperation(operation); if(postId!==undefined)builder.addMemo(Memo.text(appreciationMemo(postId))); const prepared=await paymentStage("transaction construction",async()=>builder.setTimeout(30).build()); const preparedHash=prepared.hash().toString("hex");
       onState({phase:"awaiting-wallet"}); diagnose("wallet signing","started"); const signed=await paymentStage("wallet signing",()=>wallet.signTransaction(prepared.toXDR(),{address:sender,networkPassphrase:this.passphrase}));
       if(signed.error)throw new Error(signed.error.message); if(!signed.signedTxXdr||signed.signerAddress!==sender)throw new Error("The wallet signer does not match the connected account.");
       const signedTransaction=TransactionBuilder.fromXDR(signed.signedTxXdr,this.passphrase) as Transaction; if(signedTransaction.hash().toString("hex")!==preparedHash)throw new Error("The wallet returned a modified payment transaction.");
