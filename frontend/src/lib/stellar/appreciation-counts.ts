@@ -5,7 +5,7 @@ export type AppreciationCountState={status:"ready"|"unavailable"|"incomplete";co
 const pending=new Map<string,Promise<AppreciationCountState>>();
 const cache=new Map<string,AppreciationCountState>();
 const listeners=new Set<()=>void>();
-export function subscribeAppreciationCounts(listener:()=>void){listeners.add(listener);return()=>listeners.delete(listener);}
+export function subscribeAppreciationCounts(listener:()=>void){listeners.add(listener);return()=>{listeners.delete(listener);};}
 export function invalidateAppreciationCounts(){cache.clear();for(const listener of listeners)listener();}
 export function appreciationMemo(postId:bigint):string { const memo=`freeo:v1:p:${postId.toString()}`; if(new TextEncoder().encode(memo).length>28)throw new Error("Post ID cannot fit the Freeo appreciation memo."); return memo; }
 export function decodeAppreciationMemo(value:string|null|undefined):bigint|null { if(!value||!/^freeo:v1:p:[0-9]+$/.test(value))return null; try{return BigInt(value.slice("freeo:v1:p:".length));}catch{return null;} }
