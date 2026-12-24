@@ -26,3 +26,8 @@ second payment rather than reconstructing or resubmitting automatically.
 The automated suite uses mocked wallet/RPC dependencies and does not constitute
 live payment verification. Testnet XLM has no monetary value. Payments and
 addresses are public and traceable, not anonymous.
+
+For post-count verification, confirm the submitted transaction contains
+`freeo:v1:p:<postId>`, then verify the native payment operation reaches the post
+author. A successful profile-level payment has no post memo and must not change
+any post count. Existing payments without a valid memo are not counted.
