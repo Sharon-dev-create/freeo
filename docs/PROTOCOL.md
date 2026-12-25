@@ -93,11 +93,13 @@ places. Payments and addresses are public and traceable; they are not anonymous.
 Testnet XLM has no monetary value. A submitted transaction whose confirmation is
 uncertain must be checked by its hash before attempting another payment.
 
-Post appreciation uses the versioned memo `freeo:v1:p:<postId>`. Clients may
+Post appreciation uses the versioned memo `freeo:v1:p:<lowercase-base36-postId>`.
+Clients may
 derive post counts from confirmed Horizon transactions whose actual native XLM
 payment operation reaches the post author. Payments without this memo are not
 retroactively attributed, and profile-level payments do not count toward posts.
-Horizon history and availability limit this client-derived view; no earnings
+The encoding supports the entire unsigned 64-bit post ID range within Stellar's
+28-byte text memo limit. Horizon history and availability limit this client-derived view; no earnings
 totals or financial rankings are exposed.
 
 ## Acceptance criteria

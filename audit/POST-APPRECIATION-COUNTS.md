@@ -3,12 +3,10 @@
 ## Architecture
 
 Post-specific appreciation transactions now use the versioned text memo
-`freeo:v1:p:<postId>`. The memo is checked against Stellar's 28-byte text-memo
+`freeo:v1:p:<lowercase-base36-postId>`. The memo is checked against Stellar's 28-byte text-memo
 limit and preserves post IDs as `bigint`. Profile-level appreciation has no
-post memo and is intentionally excluded from post counts. The highest
-theoretical u64 IDs do not fit this literal decimal format; current IDs do. A
-future compact versioned encoding requires protocol approval, and oversized IDs
-are rejected without truncation.
+post memo and is intentionally excluded from post counts. Lowercase base36
+supports the complete unsigned 64-bit range without Number conversion.
 
 Counts are derived from confirmed Horizon transaction records and their actual
 operations. A transaction qualifies only when it is successful, has a valid
