@@ -1,5 +1,9 @@
 # Freeo Release Readiness Checklist
 
+## RC1 status — 2026-12-25
+
+See [audit/FINAL-RELEASE-DECISION.md](../audit/FINAL-RELEASE-DECISION.md) and [audit/FINAL-RELEASE-READINESS-AUDIT.md](../audit/FINAL-RELEASE-READINESS-AUDIT.md) for the current evidence-based decision. Local Rust/frontend validation passed at RC1, but a fresh registry audit and live Vercel/Testnet verification were blocked by DNS/network availability. Therefore this checklist remains **CONDITIONAL GO for a controlled Testnet demonstration** and **NO-GO for unconditional public Testnet deployment** until those checks are completed.
+
 Date: 2026-12-21  
 Recommendation: **NO-GO for public Testnet deployment until the blockers below are resolved or explicitly accepted.**
 

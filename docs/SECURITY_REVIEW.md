@@ -1,5 +1,9 @@
 # Freeo Soroban Contract Security Review
 
+## RC1 audit addendum — 2026-12-25
+
+The final release-readiness audit is recorded in [audit/FINAL-RELEASE-READINESS-AUDIT.md](../audit/FINAL-RELEASE-READINESS-AUDIT.md). The repository’s current automated checks pass, but this environment could not resolve the npm registry or Stellar RPC endpoints, so dependency advisories and live deployment/read-source accessibility were not freshly verified. The previous historical dependency results in this document must not be treated as a current audit. The RC1 decision is conditional for a controlled Testnet demonstration and remains no-go for unconditional public Testnet release until network-enabled audit and live acceptance evidence are recorded. No contract or frontend source was changed during the RC1 audit.
+
 Date: 2026-12-21  
 Scope: `contracts/social/src/lib.rs`, its native tests, deployment instructions, and protocol documentation.  
 Contract source version: `freeo-social` 0.1.0, Soroban SDK 23.4.0.
