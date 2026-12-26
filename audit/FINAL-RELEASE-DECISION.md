@@ -19,3 +19,7 @@ Audited commit: `c7e3fab22fc74228ccb7238e60e835dab5a8ba85c`
 5. TTL maintenance operator and funding plan explicitly accepted.
 
 No contract or frontend remediation should begin from this audit until the owner approves `audit/FINAL-REMEDIATION-PLAN.md`.
+
+## Remediation update
+
+The approved narrow remediation added Web Locks coordination to appreciation payments without changing transaction construction, confirmation, memo verification or authorization. It does not provide exactly-once guarantees across devices, browser profiles or external clients. Fresh dependency and live Testnet checks remain outstanding.

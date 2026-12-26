@@ -1,6 +1,6 @@
 # Freeo RC1 Live Acceptance Checklist
 
-Environment: Stellar Testnet; expected passphrase `Test SDF Network ; September 2015`; no live transaction was submitted during the RC1 audit.
+Environment: Stellar Testnet; expected passphrase `Test SDF Network ; September 2015`; no live transaction was submitted during the RC1 audit. Appreciation duplicate coordination now uses Web Locks where supported; verify unsupported-browser fallback manually.
 
 | Area | Expected result | Status in RC1 audit | Evidence to retain |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Environment: Stellar Testnet; expected passphrase `Test SDF Network ; September 
 | Wrong network | Mutations blocked with actionable message | Automated tests verified; live not tested | wallet network response |
 | Mobile layout | No overflow, usable controls | Not tested live | 390px screenshot |
 | Production route audit | No runtime/page/console errors | Not tested live | browser report |
+| Cross-tab appreciation attempt | Second same-origin tab is refused while first is pending; no auto-resubmit | Not tested live | two-tab recording |
 
 Required accounts: a funded Testnet wallet with an existing Freeo profile, a separate test wallet where available, and a public read source account. Never share seed phrases or private keys.
 

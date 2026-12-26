@@ -13,6 +13,12 @@ This is an internal engineering and hackathon-readiness review, not an independe
 
 The most important unresolved evidence gap is environmental: this audit could not resolve the npm registry or Stellar RPC DNS, so current dependency advisories and live deployment identity/readability were not freshly verified.
 
+## RC1 remediation update — 2026-12-25
+
+The historical 40-test claim was checked against the current tree and Git history. No missing test file or deleted meaningful assertion could be identified. The current suite contains 39 tests across 11 files; the appreciation memo work consolidated three older decimal-format assertions into two broader tests covering canonical base36, malformed input, full-u64 boundaries and the 28-byte limit. No meaningful security or functional coverage loss was found.
+
+Appreciation execution now requests a Web Lock named by network and sender when `navigator.locks` is available. The existing module-level lock remains in place for same-tab/service-instance protection and as the fallback for unsupported browsers. Lock rejection never resubmits a transaction, and uncertain confirmation remains non-resubmitting. This is coordination, not an exactly-once guarantee across devices, browser profiles or external Stellar clients.
+
 ## Scope and architecture
 
 The Soroban contract in `contracts/social/src/lib.rs` owns profiles, immutable handle mappings, posts/replies, following vectors, per-owner likes, and the latest post ID. The Next.js client in `frontend/` performs public Soroban reads, uses Varial for explicit authorized mutations, uses Horizon for native XLM appreciation, and stores bookmarks/mutes/blocks/filters locally.
@@ -104,8 +110,8 @@ All commands below ran against this checkout and exited 0 unless noted:
 | `pnpm --dir frontend exec vitest run` | pass, 11 files / 39 tests |
 | `pnpm --dir frontend build` | pass, exit 0, 15 routes |
 | `git diff --check` | pass |
-| `pnpm --dir frontend audit --prod --json` | blocked, DNS/registry connection |
-| `pnpm --dir frontend audit --json` | blocked, DNS/registry connection |
+| `pnpm --dir frontend audit --prod --json` | blocked, DNS/registry connection (`ERR_PNPM_AUDIT_BAD_RESPONSE`) |
+| `pnpm --dir frontend audit --json` | blocked, DNS/registry connection (`ERR_PNPM_AUDIT_BAD_RESPONSE`) |
 
 ## Scorecard (provisional internal assessment)
 

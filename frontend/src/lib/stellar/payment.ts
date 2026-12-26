@@ -29,6 +29,14 @@ export class AppreciationService {
   private readonly passphrase=stellarConfig.networkPassphrase||Networks.TESTNET;
   async execute(sender:string,recipient:string,amount:AppreciationAmount,onState:(state:AppreciationState)=>void,postId?:bigint):Promise<AppreciationState>{
     if(paymentInFlight)throw new Error("An appreciation payment is already pending."); paymentInFlight=true;
+    const run=()=>this.executeUnlocked(sender,recipient,amount,onState,postId);
+    try {
+      const locks=typeof navigator!=="undefined"?navigator.locks:undefined;
+      if(locks)return await locks.request(`freeo:appreciation:${stellarConfig.network}:${sender}`,{ifAvailable:true},lock=>lock?run():Promise.reject(new Error("An appreciation payment is already pending in another Freeo tab.")));
+      return await run();
+    } finally { paymentInFlight=false; }
+  }
+  private async executeUnlocked(sender:string,recipient:string,amount:AppreciationAmount,onState:(state:AppreciationState)=>void,postId?:bigint):Promise<AppreciationState>{
     try {
       assertPaymentRecipient(sender,recipient); diagnose("wallet validation","passed");
       const profile=await paymentStage("recipient lookup",()=>getProfile(recipient)); if(!profile||profile.owner!==recipient)throw new Error("The recipient profile could not be verified from Stellar.");
@@ -44,6 +52,6 @@ export class AppreciationService {
       onState({phase:"awaiting-confirmation",hash,explorerUrl});
       for(let attempt=0;attempt<10;attempt++) { try { const result=await this.horizon.transactions().transaction(hash).call(); if(result.successful){const state={phase:"confirmed" as const,hash,explorerUrl};onState(state);return state;} throw new Error("The payment failed during ledger execution."); } catch { if(attempt===9){const state={phase:"confirmation-unavailable" as const,hash,explorerUrl,message:"The payment was submitted, but confirmation is temporarily unavailable. Check the transaction before trying again."};onState(state);return state;} await new Promise(resolve=>setTimeout(resolve,1000)); } }
       throw new Error("Confirmation was not available.");
-    } catch(reason) { const message=reason instanceof PaymentStageError?reason.message:(reason instanceof Error?reason.message:"Appreciation payment failed.");const rejected=/reject|declin|denied|cancel/i.test(message);const userMessage=rejected?"Wallet authorization was declined.":reason instanceof PaymentStageError?message:friendlyStellarError(reason);const state={phase:rejected?"rejected" as const:"failed" as const,message:userMessage};onState(state);return state; } finally { paymentInFlight=false; }
+    } catch(reason) { const message=reason instanceof PaymentStageError?reason.message:(reason instanceof Error?reason.message:"Appreciation payment failed.");const rejected=/reject|declin|denied|cancel/i.test(message);const userMessage=rejected?"Wallet authorization was declined.":reason instanceof PaymentStageError?message:friendlyStellarError(reason);const state={phase:rejected?"rejected" as const:"failed" as const,message:userMessage};onState(state);return state; }
   }
 }

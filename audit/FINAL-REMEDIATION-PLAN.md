@@ -2,9 +2,14 @@
 
 No implementation changes are authorized by the RC1 audit brief. This plan prioritizes evidence and approval before any remediation.
 
+## RC1 remediation completed
+
+- Test-count discrepancy investigated: no meaningful test was lost; current coverage is 39 tests across 11 files.
+- Appreciation payments now use a same-origin Web Lock keyed by network and sender where supported, with the existing in-tab lock as fallback. This is not exactly-once payment protection across devices or browser profiles.
+
 ## Phase 1 — Release evidence (must-fix)
 
-1. Run `pnpm --dir frontend audit --prod --json` and full `pnpm audit --json` on CI/network-enabled host; resolve or explicitly accept applicable advisories.
+1. Run `pnpm --dir frontend audit --prod --json` and full `pnpm audit --json` on CI/network-enabled host; resolve or explicitly accept applicable advisories. The RC1 retry was blocked by DNS.
 2. Verify Vercel production variables and public `/square` reads without a wallet.
 3. Record deployed source commit, contract ID, WASM hash, RPC/Horizon responses and browser console result.
 
