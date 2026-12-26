@@ -22,4 +22,4 @@ No contract or frontend remediation should begin from this audit until the owner
 
 ## Remediation update
 
-The approved narrow remediation added Web Locks coordination to appreciation payments without changing transaction construction, confirmation, memo verification or authorization. It does not provide exactly-once guarantees across devices, browser profiles or external clients. Fresh dependency and live Testnet checks remain outstanding.
+The approved narrow remediation added Web Locks coordination to appreciation payments without changing transaction construction, confirmation, memo verification or authorization. It does not provide exactly-once guarantees across devices, browser profiles or external clients. Dependency security is now closed: Vitest and `@vitest/mocker` resolve to `4.1.12`, and both production/full pnpm audits pass with no known vulnerabilities. Live Testnet and production acceptance checks remain outstanding.

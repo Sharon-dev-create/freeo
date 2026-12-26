@@ -13,6 +13,8 @@ This is an internal engineering and hackathon-readiness review, not an independe
 
 The most important unresolved evidence gap is environmental: this audit could not resolve the npm registry or Stellar RPC DNS, so current dependency advisories and live deployment identity/readability were not freshly verified.
 
+Dependency status was subsequently verified on 2026-12-26 from a network-enabled terminal: Vitest and `@vitest/mocker` now resolve to `4.1.12`; both pnpm audits returned exit 0 with no known vulnerabilities.
+
 ## RC1 remediation update — 2026-12-25
 
 The historical 40-test claim was checked against the current tree and Git history. No missing test file or deleted meaningful assertion could be identified. The current suite contains 39 tests across 11 files; the appreciation memo work consolidated three older decimal-format assertions into two broader tests covering canonical base36, malformed input, full-u64 boundaries and the 28-byte limit. No meaningful security or functional coverage loss was found.
@@ -110,8 +112,8 @@ All commands below ran against this checkout and exited 0 unless noted:
 | `pnpm --dir frontend exec vitest run` | pass, 11 files / 39 tests |
 | `pnpm --dir frontend build` | pass, exit 0, 15 routes |
 | `git diff --check` | pass |
-| `pnpm --dir frontend audit --prod --json` | blocked, DNS/registry connection (`ERR_PNPM_AUDIT_BAD_RESPONSE`) |
-| `pnpm --dir frontend audit --json` | blocked, DNS/registry connection (`ERR_PNPM_AUDIT_BAD_RESPONSE`) |
+| `pnpm --dir frontend audit --prod` | pass, exit 0, no known vulnerabilities (2026-12-26) |
+| `pnpm --dir frontend audit` | pass, exit 0, no known vulnerabilities (2026-12-26) |
 
 ## Scorecard (provisional internal assessment)
 

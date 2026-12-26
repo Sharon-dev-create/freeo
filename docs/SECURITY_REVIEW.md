@@ -210,6 +210,12 @@ Validation after the dependency changes:
 
 No smart-contract logic, deployment, or live transaction was changed.
 
+## Dependency security closure — 2026-12-26
+
+Using pnpm and `frontend/pnpm-lock.yaml`, Vitest was upgraded narrowly from `3.2.7` to `4.1.12`; `@vitest/mocker` also resolves to `4.1.12`. Node.js was `v24.22.3`. No unrelated dependency, Stellar SDK or Varial SDK was upgraded.
+
+Actual network-enabled results: `pnpm --dir frontend install --frozen-lockfile` exited 0; `pnpm --dir frontend audit --prod` exited 0 with no known vulnerabilities; full `pnpm --dir frontend audit` exited 0 with no known vulnerabilities. The supplied GHSA-82fw-gwwq-j7x9 and GHSA-qxg6-89mg-rqv8 findings are addressed by the patched Vitest/mocker line.
+
 ## Wallet regression stabilization — 2026-12-21
 
 - Mutation controls now use the restored provider profile state for follow/unfollow and bio updates rather than treating an address alone as an authorized registered session.

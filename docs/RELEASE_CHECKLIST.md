@@ -6,6 +6,8 @@ See [audit/FINAL-RELEASE-DECISION.md](../audit/FINAL-RELEASE-DECISION.md) and [a
 
 RC1 remediation status: the 39-test/40-test discrepancy was investigated with no meaningful coverage loss identified. Appreciation execution now uses Web Locks across supported same-origin tabs, with a documented fallback and no exactly-once claim.
 
+Dependency security was remediated on 2026-12-26: Vitest `4.1.12` and `@vitest/mocker@4.1.12` are locked. Frozen install, production audit and full audit all exited 0 with no known vulnerabilities.
+
 Date: 2026-12-21  
 Recommendation: **NO-GO for public Testnet deployment until the blockers below are resolved or explicitly accepted.**
 

@@ -6,6 +6,7 @@ No implementation changes are authorized by the RC1 audit brief. This plan prior
 
 - Test-count discrepancy investigated: no meaningful test was lost; current coverage is 39 tests across 11 files.
 - Appreciation payments now use a same-origin Web Lock keyed by network and sender where supported, with the existing in-tab lock as fallback. This is not exactly-once payment protection across devices or browser profiles.
+- Vitest was upgraded to `4.1.12`; `@vitest/mocker` resolves to `4.1.12`, and both pnpm audits now pass with no known vulnerabilities.
 
 ## Phase 1 — Release evidence (must-fix)
 
