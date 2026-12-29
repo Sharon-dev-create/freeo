@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant F as Freeo client
+  participant V as Varial wallet
+  participant S as Stellar Testnet
+  participant R as Author address
+  F->>F: Build native XLM payment + memo freeo:v1:p:1
+  F->>V: Request explicit approval
+  V->>V: Sign prepared transaction
+  V->>F: Return signed transaction
+  F->>S: Submit and wait for confirmation
+  S->>R: Transfer XLM
+  S-->>F: Confirmed transaction hash
+  F->>S: Read payment history for post attribution

@@ -1,0 +1,10 @@
+flowchart LR
+  Visitor[Public visitor] --> UI[Next.js Freeo client]
+  Wallet[Varial wallet] --> UI
+  UI -->|read / simulate| RPC[Stellar Testnet Soroban RPC]
+  UI -->|authorized contract calls| Wallet
+  Wallet -->|signed transactions| RPC
+  RPC --> Contract[freeo-social Soroban contract]
+  UI -->|confirmed payment history| Horizon[Stellar Testnet Horizon]
+  Horizon --> XLM[Direct native XLM payment]
+  Browser[(Browser local storage)] --> UI
