@@ -101,6 +101,7 @@ audit/              Release and hackathon evidence
 - Contract: [`CC7ZWGMEIVAZMSHPIKA6SV7PMSDBTCDVDYE7NXBHEOJYEPJ6CXDW7X3P`](https://stellar.expert/explorer/testnet/contract/CC7ZWGMEIVAZMSHPIKA6SV7PMSDBTCDVDYE7NXBHEOJYEPJ6CXDW7X3P)
 - Public post: [`freeo.vercel.app/post/1`](https://freeo.vercel.app/post/1)
 - Confirmed appreciation: [Stellar Expert transaction](https://stellar.expert/explorer/testnet/tx/3e1de6746215447b4872a137e72dfe5129ba54550b5604a1ae1210ab0534adad)
+- Independently verified payment: successful native XLM payment of `5.0000000` XLM to `GAD5M4VIOFJ4EA6F3QKP4DXXZH2NOEYDWJOT2NJULIIMPR7XMN6UJGIZ`.
 - Explorer memo `ZnJlZW86djE6cDox` is Base64 for `freeo:v1:p:1`.
 
 This is Testnet evidence only: Testnet XLM has no monetary value, payments are public, and Horizon availability affects client-derived appreciation counts.
